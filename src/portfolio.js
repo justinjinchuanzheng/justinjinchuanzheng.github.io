@@ -164,9 +164,9 @@ const publicationsInfo = {
   publications: [
     {
       title:
-        "Wireless ultrasonic blood pressure monitoring for versatile diagnostics",
+        "Stretchable ultrasonic wearables for continuous blood pressure monitoring",
       authors:
-        "Daniel Ranke, Lloyd Lobo, Natalie Ficca, Justin J. Zheng, Adam Jacobs, Yelim Kim, Doug Weber, Maysam Chamanzar, Carmel Majidi.",
+        "Daniel Ranke, Lloyd Lobo, Natalie Ficca, Justin J. Zheng, Janet Wang, Adam Jacobs, Yelim Kim, Doug Weber, Maysam Chamanzar, Carmel Majidi.",
       status: "Manuscript in preparation",
       year: "2026"
     },
@@ -181,7 +181,16 @@ const publicationsInfo = {
     },
     {
       title:
-        "Wall-Scale Computer Vision for Plant Phenotyping: Full-Cycle Lettuce Leaf Counting and Yield Prediction in Vertical Agrivoltaics",
+        "AI-Driven Yield Prediction of Romaine Lettuce in True Vertical Farms Using Computer Vision",
+      authors:
+        "Justin J. Zheng*, Hansheng Liu*, Nima Asgari, Xinyue Xu, Joshua M. Pearce.",
+      status: "Manuscript in preparation",
+      authorNote: "Equal contribution.",
+      year: "2026"
+    },
+    {
+      title:
+        "Comparative Agronomic Assessment and Yield Prediction of Radishes Grown in Agrivoltaic and Conventional Greenhouses During Shoulder Seasons",
       authors:
         "Justin J. Zheng*, Hansheng Liu*, Nima Asgari, Haotian Li, Joshua M. Pearce.",
       status: "Manuscript in preparation",
@@ -224,7 +233,7 @@ const publicationsInfo = {
       title:
         "Individual-plant snap bean yield estimation from smartphone RGB images under agrivoltaic shading using canopy traits and frozen DINOv2 embeddings",
       authors:
-        "Justin J. Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
+        "Justin Jinchuan Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
       status: "Manuscript submitted to",
       journal: "Computers and Electronics in Agriculture",
       authorNote: "Equal contribution.",
@@ -234,7 +243,7 @@ const publicationsInfo = {
       title:
         "Decoupling Compliance from Toughness Enables Scalp-Adhesive Solid Ionic Conductors for Stable Transcranial Direct Current Stimulation",
       authors:
-        "Zhengtao Hu, Zhuokai Qu, Melinda Xu, Jackson Frey, Zachary Pizzo, Amelia Scanio, Mohammad Asadi Tokmedash, Ajay Chavda, Sijun Seong, Carlos A. Figueroa Morales, Jouha Min, Justin J. Zheng, Benjamin Hampstead, and Xiwen Gong.",
+        "Zhengtao Hu, Zhuokai Qu, Melinda Xu, Jackson Frey, Zachary Pizzo, Amelia Scanio, Mohammad Asadi Tokmedash, Ajay Chavda, Justin Jinchuan Zheng, Sijun Seong, Carlos A. Figueroa Morales, Jouha Min, Benjamin Hampstead, and Xiwen Gong.",
       status: "Manuscript submitted to",
       journal: "ACS Nano",
       year: "2026"
@@ -425,7 +434,6 @@ const talkSection = {
   subtitle: emoji(
     "I LOVE TO SHARE MY LIMITED KNOWLEDGE AND GET A SPEAKER BADGE 😅"
   ),
-
   talks: [
     {
       title: "Build Actions For Google Assistant",
