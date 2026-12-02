@@ -29,7 +29,9 @@ function renderAuthors(authors) {
 }
 
 function isAcceptedOrPublished(publication) {
-  return /^(accepted|published)\b|^in press$/i.test(publication.status || "");
+  return /^(accepted|published|preprint)\b|^in press$/i.test(
+    publication.status || ""
+  );
 }
 
 function JournalDetails({volume, issue, articleNumber, year}) {
@@ -80,8 +82,9 @@ function PublicationCitation({publication, acknowledged = false}) {
   } = publication;
 
   const published = acknowledged || /^published\b/i.test(status || "");
-  const publishedJournal = published && journal;
-  const titleText = published ? `${title}.` : `“${title}.”`;
+  const preprint = /^preprint\b/i.test(status || "");
+  const publishedJournal = (published || preprint) && journal;
+  const titleText = published || preprint ? `${title}.` : `“${title}.”`;
   const volumeIssue = issue && volume ? `${volume}(${issue})` : volume;
   const details = [year, volumeIssue, articleNumber].filter(Boolean).join(", ");
 

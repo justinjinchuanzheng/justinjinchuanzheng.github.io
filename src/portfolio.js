@@ -250,6 +250,17 @@ const publicationsInfo = {
     },
     {
       title:
+        "Individual-plant snap bean yield estimation from smartphone RGB images under agrivoltaic shading using canopy traits and frozen DINOv2 embeddings",
+      authors:
+        "Justin Jinchuan Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
+      status: "Preprint",
+      journal: "arXiv:2612.00745",
+      authorNote: "Equal contribution.",
+      url: "https://arxiv.org/abs/2612.00745",
+      year: "2026"
+    },
+    {
+      title:
         "Exploring chaos theory through numerical simulations of a bouncing regular n-sided polygonal die",
       authors:
         "Haotian Li, Arnold Yuxuan Xie, Justin Jinchuan Zheng, and Bing Q. Li.",
