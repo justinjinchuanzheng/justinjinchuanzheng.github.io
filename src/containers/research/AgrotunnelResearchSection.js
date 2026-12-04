@@ -62,17 +62,35 @@ const cropGallery = [
   }
 ];
 
+const fieldCropGallery = [
+  {
+    src: "pepper-height.jpg",
+    alt: "Six pepper plants with green lines marking the distance from each pot rim to the plant top",
+    caption: "Pepper height from pot rim to plant tip"
+  },
+  {
+    src: "lettuce-canopy.jpg",
+    alt: "Overhead view of potted lettuce with each canopy outlined in green",
+    caption: "Lettuce canopy area from above"
+  },
+  {
+    src: "snap-bean-pot-selection.jpg",
+    alt: "Six foreground snap bean pots outlined in green, with excluded detections in red",
+    caption: "Six snap bean pots selected for analysis"
+  }
+];
+
 function PhotoGallery({images, publicUrl}) {
   return (
     <div className="agrotunnel-gallery">
       {images.map(image => (
         <figure
+          key={image.src}
           className={
             image.featured
               ? "agrotunnel-photo-card agrotunnel-photo-card-featured"
               : "agrotunnel-photo-card"
           }
-          key={image.src}
         >
           <img
             className="agrotunnel-photo"
@@ -118,7 +136,8 @@ export default function AgrotunnelResearchSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Free Appropriate Sustainable Technology (FAST) Research Group{"\u00a0"}
+              Free Appropriate Sustainable Technology (FAST) Research Group
+              {"\u00a0"}
               <span className="agrotunnel-external-arrow" aria-hidden="true">
                 ↗
               </span>
@@ -129,7 +148,9 @@ export default function AgrotunnelResearchSection() {
             Summer 2024 in Canada · Ongoing remote collaboration
           </p>
 
-          <p className="agrotunnel-photo-date">Photos from summer 2024</p>
+          <p className="agrotunnel-photo-date">
+            Photos in sections 01 and 02 are from summer 2024.
+          </p>
 
           <p className="agrotunnel-profile">
             <a
@@ -164,7 +185,8 @@ export default function AgrotunnelResearchSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Free Appropriate Sustainable Technology (FAST) Research Group{"\u00a0"}
+              Free Appropriate Sustainable Technology (FAST) Research Group
+              {"\u00a0"}
               <span className="agrotunnel-external-arrow" aria-hidden="true">
                 ↗
               </span>
@@ -207,8 +229,8 @@ export default function AgrotunnelResearchSection() {
               <p className="agrotunnel-copy">
                 The outdoor arrays use semitransparent solar panels to generate
                 electricity while allowing some sunlight through for crop
-                studies. Different panels let us compare the light available
-                for plant growth.
+                studies. Different panels let us compare the light available for
+                plant growth.
               </p>
             </div>
           </div>
@@ -246,40 +268,62 @@ export default function AgrotunnelResearchSection() {
               <h2 className="agrotunnel-subtitle">
                 Computer Vision for Plant Phenotyping
               </h2>
+
               <p className="agrotunnel-copy">
-                Our lettuce study uses images to measure plant height, leaf
-                count, side-view area, and canopy area. We are investigating
-                whether these measurements can help predict harvest mass. In
-                our nasturtium study, we track leaves, flowers, and seed pods
-                through the full growth cycle, from seed to maturity.
+                We used smartphone photos of snap bean canopies to estimate each
+                plant’s seasonal pod yield.
               </p>
+
+              <a
+                className="agrotunnel-link"
+                style={{marginTop: "0.5rem"}}
+                href="https://arxiv.org/abs/2612.00745"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read the preprint on arXiv
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 
-          <div className="agrotunnel-publications">
-            <article className="agrotunnel-publication-card">
-              <p className="agrotunnel-publication-label">Lettuce study</p>
-              <h3>
-                Wall-Scale Computer Vision for Plant Phenotyping: Full-Cycle
-                Lettuce Leaf Counting and Yield Prediction in Vertical
-                Agrivoltaics
-              </h3>
-              <p className="agrotunnel-publication-status">
-                Manuscript in preparation, 2026
-              </p>
-            </article>
+          <h3 className="agrotunnel-vision-heading">Outdoor potted crops</h3>
+          <PhotoGallery images={fieldCropGallery} publicUrl={publicUrl} />
 
-            <article className="agrotunnel-publication-card">
-              <p className="agrotunnel-publication-label">Nasturtium study</p>
-              <h3>
-                Longitudinal Plant Phenotyping with Computer Vision:
-                Seed-to-Maturity Leaf and Fruit Counting in Nasturtium under
-                Vertical Agrivoltaics
-              </h3>
-              <p className="agrotunnel-publication-status">
-                Manuscript in preparation, 2026
-              </p>
-            </article>
+          <div className="agrotunnel-ongoing-studies">
+            <h3 className="agrotunnel-vision-heading">
+              Manuscripts in preparation
+            </h3>
+
+            <p className="agrotunnel-copy">
+              A fixed camera facing the Agrotunnel’s vertical growing wall
+              captures hundreds of images each day for our lettuce and
+              nasturtium studies.
+            </p>
+
+            <ul
+              className="agrotunnel-study-list agrotunnel-copy"
+              style={{marginTop: "1rem"}}
+            >
+              <li>
+                <strong>Lettuce.</strong> We track leaf count and canopy area to
+                study how they relate to harvest mass.
+              </li>
+              <li>
+                <strong>Nasturtium.</strong> We count leaves, flowers, and seed
+                pods from seed to maturity.
+              </li>
+              <li>
+                <strong>Greenhouse radishes.</strong> We compare growth and
+                yield in agrivoltaic and conventional greenhouses during the
+                shoulder seasons.
+              </li>
+              <li>
+                <strong>Lettuce-harvesting robot.</strong> Our open-source
+                mobile robot autonomously harvests lettuce from the vertical
+                growing wall.
+              </li>
+            </ul>
           </div>
 
           <div className="agrotunnel-links">
