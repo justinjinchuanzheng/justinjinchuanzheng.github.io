@@ -39,7 +39,7 @@ export default function ResearchPage() {
               <Link
                 className="research-project-media-link"
                 to="/research/agrivoltaic-agrotunnel"
-                aria-label="View AI-Enabled Sustainable Agriculture research details"
+                aria-label="View Agricultural Robotics and Computer Vision research details"
               >
                 <div className="research-project-media">
                   <img
@@ -60,7 +60,7 @@ export default function ResearchPage() {
                     className="research-project-title-link"
                     to="/research/agrivoltaic-agrotunnel"
                   >
-                    AI-Enabled Sustainable Agriculture
+                    Agricultural Robotics and Computer Vision
                   </Link>
                 </h2>
 
@@ -75,7 +75,7 @@ export default function ResearchPage() {
                 <Link
                   className="research-project-details-link"
                   to="/research/agrivoltaic-agrotunnel"
-                  aria-label="View AI-Enabled Sustainable Agriculture research details"
+                  aria-label="View Agricultural Robotics and Computer Vision research details"
                 >
                   View Research Details
                   <span

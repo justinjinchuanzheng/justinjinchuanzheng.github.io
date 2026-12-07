@@ -254,7 +254,8 @@ const publicationsInfo = {
       authors:
         "Justin Jinchuan Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
       status: "Preprint",
-      journal: "arXiv:2612.00745",
+      journal: "arXiv preprint",
+      preprintId: "arXiv:2612.00745",
       authorNote: "Equal contribution.",
       url: "https://arxiv.org/abs/2612.00745",
       year: "2026"

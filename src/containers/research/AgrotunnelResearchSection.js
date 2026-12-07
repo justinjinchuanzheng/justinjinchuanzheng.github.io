@@ -114,7 +114,9 @@ export default function AgrotunnelResearchSection() {
   return (
     <section className="agrotunnel-research" id="agrivoltaic-agrotunnel">
       <header className="agrotunnel-header">
-        <p className="agrotunnel-eyebrow">AI-Enabled Sustainable Agriculture</p>
+        <p className="agrotunnel-eyebrow">
+          Agricultural Robotics and Computer Vision
+        </p>
 
         <h1 className="agrotunnel-title">
           <a

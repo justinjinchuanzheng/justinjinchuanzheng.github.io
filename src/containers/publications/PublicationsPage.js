@@ -86,7 +86,9 @@ function PublicationCitation({publication, acknowledged = false}) {
   const publishedJournal = (published || preprint) && journal;
   const titleText = published || preprint ? `${title}.` : `“${title}.”`;
   const volumeIssue = issue && volume ? `${volume}(${issue})` : volume;
-  const details = [year, volumeIssue, articleNumber].filter(Boolean).join(", ");
+  const details = [publication.preprintId, year, volumeIssue, articleNumber]
+    .filter(Boolean)
+    .join(", ");
 
   const journalCitation = (
     <>
