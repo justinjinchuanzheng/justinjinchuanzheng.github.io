@@ -250,6 +250,17 @@ const publicationsInfo = {
     },
     {
       title:
+        "Decoupling Compliance from Toughness Enables Scalp-Adhesive Solid Ionic Conductors for Stable Transcranial Direct Current Stimulation",
+      authors:
+        "Zhengtao Hu, Zhuokai Qu, Melinda Xu, Jackson Frey, Zachary Pizzo, Amelia Scanio, Mohammad Asadi Tokmedash, Ajay Chavda, Justin Jinchuan Zheng, Sijun Seong, Carlos A. Figueroa Morales, Jouha Min, Benjamin Hampstead, and Xiwen Gong.",
+      status: "Preprint",
+      journal: "ChemRxiv preprint",
+      preprintId: "DOI: 10.26434/chemrxiv.15006395/v2",
+      url: "https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15006395/v2",
+      year: "2026"
+    },
+    {
+      title:
         "Individual-plant snap bean yield estimation from smartphone RGB images under agrivoltaic shading using canopy traits and frozen DINOv2 embeddings",
       authors:
         "Justin Jinchuan Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
