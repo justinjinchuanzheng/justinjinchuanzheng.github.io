@@ -163,6 +163,14 @@ const publicationsInfo = {
 
   publications: [
     {
+      title: "Aggregation of ETL Drives Mechanical Failure in p-i-n devices",
+      authors:
+        "Zirui Zhou*, Zach Pizzo*, Ally Hurd, Justin Jinchuan Zheng, Hansheng Liu, Mahsa Barzgarvishlaghi, Madhuja Layek, Muzhi Li, Nicholas Rolston, Stephen R. Forrest, Neil P. Dasgupta, Xiwen Gong.",
+      status: "Manuscript in preparation",
+      authorNote: "Equal contribution.",
+      year: "2026"
+    },
+    {
       title:
         "Stretchable ultrasonic wearables for continuous blood pressure monitoring",
       authors:
