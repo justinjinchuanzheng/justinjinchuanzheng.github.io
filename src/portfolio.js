@@ -119,7 +119,7 @@ const educationInfo = {
       college: "College of Engineering, Robotics Institute",
       logo: require("./assets/images/umichLogo.png"),
       subHeader: "Bachelor of Science in Engineering, Robotics",
-      duration: "Expected December 2026",
+      duration: "Expected April 2027",
       desc: "",
       descBullets: [
         {

@@ -5,3 +5,60 @@
   color: white;
   transition: "0.1s";
 }
+
+/* About page. The blueprint layout switches to two columns at 901px. */
+@media (min-width: 901px) {
+  #root #about .greeting-text-p {
+    font-size: 16px;
+  }
+
+  .education-section {
+    .education-heading {
+      font-size: clamp(24px, 2.4vw, 39px);
+    }
+
+    .education-text-school {
+      font-size: 18px;
+      height: auto;
+      line-height: 1.2;
+      white-space: normal;
+    }
+
+    .education-text-subHeader,
+    .education-text-duration,
+    .education-text-desc,
+    .education-text-bullets > ul {
+      font-size: 16px;
+    }
+
+    .education-roundedimg {
+      width: 5.125rem;
+      height: 5.125rem;
+    }
+  }
+}
+
+/* The university logos sit beside the text on wider screens. */
+@media (min-width: 1381px) {
+  #root #about .greeting-text-p {
+    font-size: 18px;
+  }
+
+  .education-section {
+    .education-text-school {
+      font-size: 25px;
+    }
+
+    .education-text-subHeader,
+    .education-text-duration,
+    .education-text-desc,
+    .education-text-bullets > ul {
+      font-size: 17.5px;
+    }
+
+    .education-roundedimg {
+      width: 8.5rem;
+      height: 8.5rem;
+    }
+  }
+}
