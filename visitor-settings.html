@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Visitor settings · Justin J. Zheng</title>
+    <style>
+      :root { color-scheme: dark; --bg:#101e2d; --text:#f4f8fc; --muted:#b5cbdd; --link:#91d7ff; --line:#34536a; }
+      :root.light { color-scheme:light; --bg:#f4f9fc; --text:#142a40; --muted:#345069; --link:#055a89; --line:#b7cedf; }
+      body { margin:0; font: 1rem/1.6 system-ui,sans-serif; color:var(--text); background:var(--bg); }
+      main { max-width:32rem; margin:auto; padding:clamp(2rem,15vh,10rem) 1.5rem; }
+      header { color:var(--link); font-size:.8rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+      h1 { font-size:clamp(1.75rem,5vw,2.3rem); margin:.5rem 0; line-height:1.25; }
+      p { color:var(--muted); margin:.9rem 0; }
+      a { color:var(--link); text-underline-offset:4px; }
+      #status { color:var(--text); font-weight:600; margin-top:1.75rem; }
+      button { font:inherit; font-weight:600; cursor:pointer; background:var(--link); color:var(--bg); border:0; border-radius:.5rem; padding:.65rem 1rem; }
+      nav { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:.7rem 1.5rem; font-size:.94rem; }
+      :focus-visible { outline:2px solid var(--link); outline-offset:4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>Justin J. Zheng &nbsp; / &nbsp; Research portfolio</header>
+      <h1>Visitor settings</h1>
+      <p>The visitor map shows approximate locations and traffic to my portfolio. Choose whether to include future visits from this browser. Your choice stays on this device until you change it or clear site data.</p>
+      <p id="status" role="status" aria-live="polite">JavaScript is required to change this setting.</p>
+      <button type="button" id="change" hidden></button>
+      <nav aria-label="Related links">
+        <a href="./#/">Back to portfolio</a>
+        <a id="details" href="https://justin-zheng-visits.justinjinchuanzheng.workers.dev/#privacy">How visits are counted</a>
+      </nav>
+    </main>
+    <script>
+      const preference = "jz.visits.off";
+      const button = document.getElementById("change");
+      const statusText = document.getElementById("status");
+      const details = document.getElementById("details");
+      function render() {
+        button.hidden = true;
+        if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") {
+          statusText.textContent = "Your browser’s privacy settings already exclude visits.";
+          return;
+        }
+        try {
+          const off = localStorage.getItem(preference) === "1";
+          statusText.textContent = off ? "Visits from this browser are excluded." : "Visits from this browser are included.";
+          button.textContent = off ? "Include future visits" : "Exclude my visits";
+          button.hidden = false;
+          button.onclick = () => {
+            try {
+              localStorage.setItem(preference, off ? "0" : "1");
+              render();
+              button.focus();
+            } catch {
+              statusText.textContent = "Your browser could not save this change. Your existing setting still applies.";
+            }
+          };
+        } catch {
+          statusText.textContent = "Browser storage is unavailable. Visits are excluded.";
+        }
+      }
+      try {
+        const light = localStorage.getItem("isDark") === "false";
+        document.documentElement.classList.toggle("light", light);
+        details.search = "?theme=" + (light ? "light" : "dark");
+      } catch {}
+      render();
+      window.addEventListener("pageshow", render);
+      window.addEventListener("storage", render);
+    </script>
+  </body>
+</html>
