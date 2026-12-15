@@ -159,32 +159,47 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   #skills.research-highlights {
-    margin-top: 0;
-    padding-top: 3rem;
-    padding-bottom: 5rem;
+    box-sizing: border-box;
+    width: var(--reading, 90%);
+    padding: 1.5rem 0 2rem;
     scroll-margin-top: 110px;
   }
+}
 
+@media (max-width: 768px) {
   .research-highlights-header {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.25rem;
   }
 
   .research-highlights .research-highlights-heading {
-    font-size: 32px;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .research-highlights-link {
+    box-sizing: border-box;
+    min-height: 44px;
   }
 
   .research-highlights-grid {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
   .research-highlight-title {
-    font-size: 20px;
+    margin-top: 0.75rem;
+    font-size: clamp(17px, 5vw, 20px);
+    text-wrap: balance;
+  }
+
+  .research-highlight-subtitle {
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 }
 

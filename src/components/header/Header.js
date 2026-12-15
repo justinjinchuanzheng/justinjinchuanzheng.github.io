@@ -86,6 +86,7 @@ export default function Header() {
   };
 
   const goToTop = () => {
+    closeMenu();
     if (window.location.hash !== "#/about") {
       window.location.hash = "#/about";
 
@@ -124,7 +125,9 @@ export default function Header() {
           />
 
           <span className="logo-title">
-            Justin J. Zheng | Research Portfolio
+            <span>Justin J. Zheng</span>
+            <span className="logo-divider">{" | "}</span>
+            <span className="logo-description">Research Portfolio</span>
           </span>
         </div>
 
@@ -150,12 +153,12 @@ export default function Header() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  onClick={
-                    link.section
-                      ? event =>
-                          goToRouteAndScroll(event, link.href, link.section)
-                      : undefined
-                  }
+                  onClick={event => {
+                    closeMenu();
+                    if (link.section) {
+                      goToRouteAndScroll(event, link.href, link.section);
+                    }
+                  }}
                 >
                   {link.label}
                 </a>

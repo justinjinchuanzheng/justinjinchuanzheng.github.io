@@ -165,10 +165,7 @@
   text-decoration: none;
   text-transform: none;
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    transform 0.2s;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .greeting-cta.dark {
@@ -358,7 +355,198 @@
   }
 }
 
-/* Tablet */
+.mobile-award {
+  display: none;
+}
+
+/* Let the opening lines run down the left of the photo. The rest of
+   the bio can use the full reading width below the photo and its credit. */
+@media (max-width: 900px) {
+  #root .greet-main .video-background {
+    margin-bottom: 28px;
+  }
+  #root .greet-main .video-caption {
+    width: var(--reading, 80%);
+    margin-top: 10px;
+    text-wrap: balance;
+  }
+  .greeting-main {
+    display: block;
+    scroll-margin-top: 94px;
+  }
+  .greeting-image-div {
+    display: none;
+  }
+  .greeting-text-div {
+    display: flow-root;
+    margin: 0;
+    min-width: 0;
+  }
+  .greeting-text {
+    font-size: clamp(20px, 5.8vw, 30px);
+    line-height: 1.2;
+    margin: 0 0 15px;
+    text-wrap: balance;
+  }
+  .greeting-text-p {
+    font-size: clamp(14px, 3.7vw, 16px);
+    line-height: 1.53;
+    overflow-wrap: break-word;
+  }
+  .greeting-text-p a.education-bullet-link {
+    display: inline !important;
+    white-space: normal !important;
+  }
+  .greeting-text-p .education-link-arrow {
+    display: inline;
+    margin-left: 0.2em;
+  }
+  .mobile-award {
+    float: right;
+    display: block;
+    box-sizing: border-box;
+    width: 45%;
+    margin: 2px 0 4px clamp(12px, 3.3vw, 24px);
+    text-align: center;
+    font-size: clamp(12px, 2.4vw, 14px);
+    line-height: 1.45;
+    color: #304e66;
+    overflow-wrap: break-word;
+  }
+  .dark-mode .mobile-award {
+    color: #c3d2dd;
+  }
+  .mobile-award-photo {
+    display: block;
+    position: relative;
+    border-radius: 7px;
+    margin-bottom: 8px;
+  }
+  .mobile-award-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+  .mobile-award-photo svg {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: rgba(11, 25, 41, 0.8);
+    color: white;
+    padding: 3px;
+    border-radius: 4px;
+  }
+  .mobile-award figcaption {
+    text-wrap: balance;
+  }
+  .mobile-award figcaption a {
+    margin-top: 0;
+    font-size: inherit;
+    max-width: 100%;
+    min-height: 44px;
+    gap: 6px;
+    text-align: left;
+  }
+  .mobile-award-photo:focus-visible,
+  .mobile-award a:focus-visible,
+  .award-dialog button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .award-dialog {
+    background: var(--nav);
+    border: 1px solid var(--ruling);
+    color: inherit;
+    padding: 0 12px 14px;
+    box-sizing: border-box;
+    width: 94vw;
+    max-width: 560px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 12px;
+    text-align: center;
+    overscroll-behavior: contain;
+  }
+  .award-dialog::backdrop {
+    background: rgba(4, 13, 24, 0.8);
+  }
+  .award-dialog form {
+    text-align: right;
+    position: sticky;
+    top: 0;
+    background: var(--nav);
+  }
+  .award-dialog button {
+    color: inherit;
+    border: 0;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    min-height: 44px;
+    padding: 0 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .award-dialog .greeting-profile-image {
+    display: block;
+    border-radius: 6px;
+  }
+  .award-dialog .greeting-image-caption {
+    margin-top: 12px;
+    text-wrap: balance;
+  }
+  .award-dialog .greeting-image-link {
+    min-height: 44px;
+    margin-top: 4px;
+  }
+  .greeting-text-div .empty-div {
+    margin-bottom: 0;
+  }
+
+  .greeting-actions {
+    clear: both;
+    margin-top: 22px;
+  }
+
+  .greeting-profile-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .greeting-cta {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    justify-items: center;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-width: 1.5px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-award {
+    width: 43%;
+  }
+
+  .mobile-award figcaption a {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 590px) and (max-width: 900px) {
+  .greeting-profile-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 768px) {
   .main,
   .greet-main {
@@ -366,165 +554,11 @@
     padding: 15px 8px;
     margin-top: 2.5rem;
   }
-
-  .greeting-main {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    scroll-margin-top: 150px;
-  }
-
-  .greeting-text-div {
-    flex: 1.12;
-    margin-top: 0;
-  }
-
-  .greeting-image-div {
-    flex: 0.88;
-    margin-top: 0;
-  }
-
-  .greeting-profile-image,
-  .greeting-image-caption {
-    max-width: 200px;
-  }
-
-  .greeting-image-caption {
-    margin-top: 10px;
-  }
-
-  .greeting-image-caption-main {
-    font-size: 11px;
-  }
-
-  .greeting-image-caption-sub {
-    font-size: 10px;
-  }
-
-  .greeting-image-link {
-    font-size: 10px;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .linkedin-icon {
-    width: 16px;
-    height: 16px;
-    font-size: 10px;
-  }
-
-  .greeting-text {
-    font-size: 28px;
-    line-height: 1.12;
-    text-align: left;
-    margin-bottom: 12px;
-  }
-
-  .greeting-text-p {
-    font-size: 14px;
-    line-height: 1.42;
-    text-align: left;
-  }
-
-  .button-greeting-div {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 24px;
-    gap: 0.8rem;
-  }
-
-  .greeting-profile-links {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.8rem;
-  }
-
-  .greeting-cta {
-    font-size: 0.9rem;
-    padding: 10px 8px;
-    gap: 6px;
-  }
-
-  .greeting-appropedia-logo {
-    width: 24px;
-    height: 24px;
-  }
-
-  .video-caption {
-    font-size: 1.05rem;
-    padding: 0 0.5rem;
-  }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .greeting-main {
-    gap: 12px;
-  }
-
-  .greeting-text-div {
-    flex: 1.08;
-  }
-
-  .greeting-image-div {
-    flex: 0.92;
-  }
-
-  .greeting-profile-image,
-  .greeting-image-caption {
-    max-width: 150px;
-  }
-
-  .greeting-image-caption-main {
-    font-size: 10px;
-  }
-
-  .greeting-image-caption-sub,
-  .greeting-image-link {
-    font-size: 9px;
-  }
-
-  .linkedin-icon {
-    width: 15px;
-    height: 15px;
-    font-size: 9px;
-  }
-
-  .greeting-text {
-    font-size: 22px;
-  }
-
-  .greeting-text-p {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .button-greeting-div {
-    margin-top: 18px;
-  }
-}
-
-/* Small mobile */
 @media (max-width: 320px) {
   .main {
     width: auto;
-  }
-
-  .greeting-profile-image,
-  .greeting-image-caption {
-    max-width: 125px;
-  }
-
-  .greeting-text {
-    font-size: 18px;
-  }
-
-  .greeting-text-p {
-    font-size: 11px;
-  }
-
-  .greeting-cta {
-    font-size: 0.8rem;
   }
 }
 

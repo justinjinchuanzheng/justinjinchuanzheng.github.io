@@ -42,9 +42,15 @@
   }
 }
 
+@media (max-width: 900px) {
+  #education.education-section {
+    margin-top: 1.75rem;
+  }
+}
+
 @media (max-width: 768px) {
   .education-section {
-    width: 92%;
+    width: var(--reading, 90%);
     padding: 10px 0;
     margin-top: 5rem;
     scroll-margin-top: 170px;
@@ -59,15 +65,104 @@
   }
 
   .education-heading {
-    font-size: 26px;
+    font-size: clamp(22px, 6.8vw, 26px);
     text-align: left;
     line-height: 1.15;
     margin-bottom: 10px;
   }
 
+  .education-section .education-text-school,
+  .education-section .education-text-subHeader {
+    text-wrap: balance;
+  }
+
+  .education-section .education-card-border {
+    height: 0;
+    margin: 20px 0;
+  }
+
   .education-text-subtitle {
     font-size: 16px;
     text-align: left;
+  }
+}
+
+/* On phones, put the seal beside the school and use the full width for its details. */
+@media (max-width: 767px) {
+  .education-section {
+    --school-size: clamp(17px, 4.6vw, 19px);
+    --detail-size: clamp(14px, 3.7vw, 16px);
+    --seal-size: clamp(46px, 13vw, 60px);
+
+    .education-heading {
+      font-size: clamp(20px, 6vw, 25px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .education-card {
+      display: grid;
+      grid-template-columns: var(--seal-size) minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 0;
+    }
+
+    .education-card-right {
+      display: contents;
+    }
+
+    .education-roundedimg {
+      width: var(--seal-size);
+      height: var(--seal-size);
+      margin: 0;
+      object-fit: contain;
+    }
+
+    .education-text-school {
+      font-size: var(--school-size);
+      line-height: 1.25;
+    }
+
+    .education-text-details {
+      grid-column: 1 / -1;
+      font-size: var(--detail-size);
+      line-height: 1.5;
+    }
+
+    .education-text-subHeader {
+      font-size: clamp(15px, 4vw, 17px);
+      line-height: 1.4;
+      padding: 0;
+      text-wrap: pretty;
+    }
+
+    .education-text-subHeader + .education-text-subHeader {
+      padding-top: 5px;
+    }
+
+    .education-text-desc,
+    .education-text-duration {
+      font-size: inherit;
+      line-height: inherit;
+      margin: 6px 0 0;
+      padding: 0;
+    }
+
+    .education-text-desc:empty,
+    .education-text-duration:empty {
+      display: none;
+    }
+
+    .education-text-bullets > ul,
+    .education-text-bullets li {
+      font-size: inherit !important;
+      line-height: inherit;
+    }
+
+    .education-text-bullets > ul {
+      padding-left: 1.25em;
+    }
   }
 }
 

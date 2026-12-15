@@ -162,42 +162,70 @@ const css = `
   #root .research-project {grid-template-columns:34% minmax(0,1fr);gap:3vw}
 }
 @media(max-width:900px) {
-  #root > div {--reading:90%; --band:min(22vw,123px)}
-  #root .headroom-wrapper {margin-bottom:var(--band)}
-  .jz-sheets {
-    position:absolute;top:var(--head);bottom:auto;height:var(--band);
-    left:5%;right:5%;opacity:var(--art);
+  /* Keep the two side columns on tablets. */
+  #root > div {
+    --margin: clamp(30px,10vw,90px);
+    --reading: calc(100% - 2 * var(--margin));
   }
+  .jz-sheets.jz-expanded {top:0}
   .jz-strip, .jz-strip:last-child {
-    display:flex;width:50%;padding:0;
-    align-items:center;justify-content:space-around;
+    grid-template-columns:minmax(0,1fr);
+    padding:1vh .95vw;
   }
   .jz-strip::before,.jz-plate::before {display:none}
-  .jz-plate {height:84%;width:30%}
-  .jz-strip:first-child .jz-plate:last-child {order:-1}
-  #root .greet-main {padding:4px 0 0}
+  .jz-plate svg {height:auto;max-height:95%}
+  #root .greet-main {padding:16px 0 0}
+  #root .main, #root .research-detail-page #skills.main,
+  #root .education-section, #root .courses-teaching-section,
+  #root .greeting-main, #root .video-background__video {
+    width:var(--reading);
+    box-sizing:border-box;
+    padding-inline:0;
+    margin-inline:auto;
+    min-width:0;
+  }
+  #root .main, #root .education-section, #root .courses-teaching-section {
+    overflow-wrap:anywhere;
+  }
   #root .research-detail-page #skills.main {padding-top:1.5rem}
-  #root .video-background {margin-bottom:56px}
-  #root .video-background__video {width:90%}
-  #root .video-caption {font-size:14px; margin-top:18px; width:86%}
-  #root .greeting-main {width:90%;flex-direction:column;align-items:stretch}
-  #root .greeting-text-p {font-size:16px;line-height:1.55}
-  #root .greeting-profile-image {max-width:380px}
-  #root .greeting-image-caption-main {font-size:14px}
   #root main.main,#root .courses-teaching-section {padding-top:1.5rem}
+  #root .video-caption {font-size:14px}
 }
 @media(max-width:767px) {
-  #root > div {--head:76px}
+  /* The drawings share one row under the header and scroll with the page. */
+  #root > div {
+    --head:76px;
+    --margin:5%;
+    --reading:90%;
+    --band:clamp(54px,16vw,102px);
+  }
+  #root .headroom-wrapper {margin-bottom:var(--band)}
+  .jz-sheets, .jz-sheets.jz-expanded {
+    position:absolute;
+    top:var(--head);
+    bottom:auto;
+    left:var(--margin);
+    right:var(--margin);
+    height:var(--band);
+  }
+  .jz-strip, .jz-strip:last-child {
+    width:50%;
+    padding:0;
+    grid-template: minmax(0,1fr) / repeat(3,minmax(0,1fr));
+  }
+  .jz-plate {justify-content:center;min-width:0}
+  .jz-plate svg {width:87%;height:80%}
+  #root .greet-main {padding-top:2px}
 }
 @media(max-width:560px) {
-  .jz-plate {width:44%}
-  .jz-strip .jz-plate:first-child {display:none}
-  #root .video-caption {font-size:13px}
-  .jz-plate svg {stroke-width:2.35}
-  .jz-plate g#jzRobot {stroke-width:2.35}
+  .jz-sheets {opacity:calc(var(--art) + .1)}
+  .jz-plate svg, .jz-plate g#jzRobot {stroke-width:2.7}
+  .jz-plate svg [stroke-width] {stroke-width:1.8}
   .jz-plate g#jzHand {stroke-width:7}
+  #root .video-caption {font-size:13px}
   #root .contact-page-wrapper {padding-top:0}
   #root #contact.main {margin-top:1.25rem}
+  #root #achievements .achievement-heading {font-size:clamp(21px,6.4vw,30px)}
 }
 
 /* Keep the theme option in the page footer, outside the decorative drawings. */

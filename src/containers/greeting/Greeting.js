@@ -7,6 +7,120 @@ import StyleContext from "../../contexts/StyleContext";
 import profileImage from "../../assets/images/Award.png";
 import appropediaLogo from "../../assets/images/AppropediaLogo.png";
 
+const awardPost =
+  "https://www.linkedin.com/feed/update/urn:li:activity:7451976673643880448/";
+
+function AwardDetails({isDark}) {
+  return (
+    <>
+      <img
+        src={profileImage}
+        alt="Justin Zheng with Associate Dean Kevin Pipe"
+        className="greeting-profile-image"
+      />
+
+      <div
+        className={`greeting-image-caption ${
+          isDark ? "dark-caption" : "light-caption"
+        }`}
+      >
+        <p className="greeting-image-caption-main">
+          Justin Zheng with Associate Dean Kevin Pipe after receiving the
+          Michigan Engineering Distinguished Academic Achievement Undergraduate
+          Award, March 2026.
+        </p>
+
+        <p className="greeting-image-caption-sub">
+          Selected as the sole undergraduate award recipient in Robotics.
+        </p>
+
+        <a
+          href={awardPost}
+          target="_blank"
+          rel="noreferrer"
+          className={`greeting-image-link ${
+            isDark ? "dark-link" : "light-link"
+          }`}
+        >
+          <span className="linkedin-icon">in</span>
+          <span>Featured by UMich Robotics on LinkedIn</span>
+        </a>
+      </div>
+    </>
+  );
+}
+
+function MobileAward({isDark}) {
+  const awardDialog = React.useRef(null);
+  const openAward = event => {
+    const dialog = awardDialog.current;
+    if (dialog && typeof dialog.showModal === "function") {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  };
+  return (
+    <figure className="mobile-award">
+      <a
+        className="mobile-award-photo"
+        href={profileImage}
+        aria-label="Enlarge award photo and read the full caption"
+        aria-haspopup="dialog"
+        onClick={openAward}
+      >
+        <img
+          src={profileImage}
+          alt="Justin Zheng with Associate Dean Kevin Pipe"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6" />
+        </svg>
+      </a>
+      <figcaption>
+        Michigan Engineering award, March 2026
+        <a
+          href={awardPost}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Featured by UMich Robotics on LinkedIn"
+          className={
+            isDark
+              ? "greeting-image-link dark-link"
+              : "greeting-image-link light-link"
+          }
+        >
+          <span className="linkedin-icon" aria-hidden="true">
+            in
+          </span>
+          <span>UMich Robotics</span>
+        </a>
+      </figcaption>
+      <dialog
+        ref={awardDialog}
+        className="award-dialog"
+        aria-label="Michigan Engineering award"
+      >
+        <form method="dialog">
+          <button type="submit">
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </form>
+        <AwardDetails isDark={isDark} />
+      </dialog>
+    </figure>
+  );
+}
+
 export default function Greeting() {
   const {isDark} = useContext(StyleContext);
 
@@ -46,6 +160,7 @@ export default function Greeting() {
               >
                 {greeting.title}
               </h1>
+              <MobileAward isDark={isDark} />
 
               <p
                 className={
@@ -81,7 +196,10 @@ export default function Greeting() {
                       Appropedia profile
                     </span>
 
-                    <span className="greeting-external-arrow" aria-hidden="true">
+                    <span
+                      className="greeting-external-arrow"
+                      aria-hidden="true"
+                    >
                       ↗
                     </span>
                   </a>
@@ -105,10 +223,7 @@ export default function Greeting() {
                         focusable="false"
                         style={{display: "block", flexShrink: 0}}
                       >
-                        <path
-                          fill="#4285f4"
-                          d="M256 411.12L0 202.667 256 0z"
-                        />
+                        <path fill="#4285f4" d="M256 411.12L0 202.667 256 0z" />
                         <path
                           fill="#356ac3"
                           d="M256 411.12l256-208.453L256 0z"
@@ -141,39 +256,7 @@ export default function Greeting() {
           </div>
 
           <div className="greeting-image-div">
-            <img
-              src={profileImage}
-              alt="Justin Zheng with Associate Dean Kevin Pipe"
-              className="greeting-profile-image"
-            />
-
-            <div
-              className={`greeting-image-caption ${
-                isDark ? "dark-caption" : "light-caption"
-              }`}
-            >
-              <p className="greeting-image-caption-main">
-                Justin Zheng with Associate Dean Kevin Pipe after receiving the
-                Michigan Engineering Distinguished Academic Achievement
-                Undergraduate Award, March 2026.
-              </p>
-
-              <p className="greeting-image-caption-sub">
-                Selected as the sole undergraduate award recipient in Robotics.
-              </p>
-
-              <a
-                href="https://www.linkedin.com/feed/update/urn:li:activity:7451976673643880448/"
-                target="_blank"
-                rel="noreferrer"
-                className={`greeting-image-link ${
-                  isDark ? "dark-link" : "light-link"
-                }`}
-              >
-                <span className="linkedin-icon">in</span>
-                <span>Featured by UMich Robotics on LinkedIn</span>
-              </a>
-            </div>
+            <AwardDetails isDark={isDark} />
           </div>
         </div>
       </div>
