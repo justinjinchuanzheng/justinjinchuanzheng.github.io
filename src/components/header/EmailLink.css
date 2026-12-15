@@ -1,0 +1,60 @@
+/* The envelope stays in the header even when the menu is collapsed. */
+.header > .jz-email-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 5px;
+  color: #00274c;
+  text-decoration: none;
+}
+.header.dark-menu > .jz-email-link {
+  color: #fff;
+}
+.header > .jz-email-link svg {
+  display: block;
+  width: clamp(20px, 1.35em, 26px);
+  height: auto;
+}
+.header > .jz-email-link:is(:hover, :focus-visible) {
+  color: #14638e;
+}
+.header.dark-menu > .jz-email-link:is(:hover, :focus-visible) {
+  color: var(--gold, #ffcb05);
+}
+.header > .jz-email-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+@media (min-width: 768px) {
+  .header.jz-email-header > .menu {
+    margin-left: auto;
+  }
+  .header > .jz-email-link {
+    width: calc(clamp(20px, 1.35em, 26px) + 1.82vw);
+  }
+}
+
+@media (max-width: 767px) {
+  .header.jz-email-header {
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+    column-gap: 2px;
+  }
+  .header > .jz-email-link {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .header > .jz-email-link svg {
+    width: 23px;
+  }
+  .header.jz-email-header > .menu-icon {
+    grid-column: 3;
+    padding: 21px 13px;
+  }
+  .header.jz-email-header .logo-title {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+}

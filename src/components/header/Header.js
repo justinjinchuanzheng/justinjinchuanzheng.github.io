@@ -1,6 +1,8 @@
 import React, {useContext} from "react";
 import Headroom from "react-headroom";
 import "./Header.scss";
+import "./EmailLink.css";
+import EmailLink from "./EmailLink";
 import StyleContext from "../../contexts/StyleContext";
 import umichLogo from "../../assets/images/umichLogo.png";
 import {
@@ -15,6 +17,11 @@ import {
 export default function Header() {
   const {isDark} = useContext(StyleContext);
 
+  const closeMenu = () => {
+    const menu = document.getElementById("menu-btn");
+    if (menu) menu.checked = false;
+  };
+
   const menuLinks = [
     {
       label: "About",
@@ -28,14 +35,14 @@ export default function Header() {
       visible: skillsSection.display
     },
     {
-      label: "Publications",
-      href: "#/publications",
-      visible: publicationsInfo.display
-    },
-    {
       label: "Courses",
       href: "#/courses",
       visible: achievementSection.display
+    },
+    {
+      label: "Publications",
+      href: "#/publications",
+      visible: publicationsInfo.display
     },
     {
       label: "Blogs",
@@ -51,11 +58,6 @@ export default function Header() {
       label: "Resume",
       href: "#/resume",
       visible: resumeSection.display
-    },
-    {
-      label: "Contact",
-      href: "#/contact",
-      visible: true
     }
   ];
 
@@ -97,7 +99,11 @@ export default function Header() {
 
   return (
     <Headroom>
-      <header className={isDark ? "dark-menu header" : "header"}>
+      <header
+        className={
+          isDark ? "dark-menu header jz-email-header" : "header jz-email-header"
+        }
+      >
         <div
           className="logo"
           onClick={goToTop}
@@ -156,6 +162,8 @@ export default function Header() {
               </li>
             ))}
         </ul>
+
+        <EmailLink className="jz-email-link" onClick={closeMenu} />
       </header>
     </Headroom>
   );

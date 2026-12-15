@@ -1,3 +1,4 @@
+import VisitorMap from "./VisitorMap";
 import React from "react";
 import StyleContext from "../../contexts/StyleContext";
 
@@ -879,9 +880,15 @@ export default function Footer() {
         </div>
       </div>
       <footer className="jz-theme-footer">
-        <button type="button" className="jz-theme-button" onClick={changeTheme}>
-          {isDark ? "Switch to light mode" : "Switch to dark mode"}
-        </button>
+        <VisitorMap isDark={isDark}>
+          <button
+            type="button"
+            className="jz-theme-button"
+            onClick={changeTheme}
+          >
+            {isDark ? "Switch to light mode" : "Switch to dark mode"}
+          </button>
+        </VisitorMap>
       </footer>
     </>
   );

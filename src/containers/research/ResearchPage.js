@@ -35,21 +35,23 @@ export default function ResearchPage() {
 
         <main className="main research-main" id="research">
           <div className="research-project-list">
-            <article className="research-project" id="sustainable-agriculture">
+            <article className="research-project" id="liquid-metal-actuators">
               <Link
                 className="research-project-media-link"
-                to="/research/agrivoltaic-agrotunnel"
-                aria-label="View Agricultural Robotics and Computer Vision research details"
+                to="/research/soft-robotics"
+                aria-label="View Soft Robotics research details"
               >
                 <div className="research-project-media">
-                  <img
-                    className="research-project-image"
-                    src={`${publicUrl}/agrotunnel/Lettuce.png`}
-                    alt="Vertical lettuce wall and hanging grow lights inside the Agrivoltaic Agrotunnel"
-                    width={1280}
-                    height={1707}
-                    loading="lazy"
-                    decoding="async"
+                  <video
+                    key="dragonfly2-video"
+                    className="research-project-video"
+                    src={`${publicUrl}/Dragonfly2.mp4`}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label="Dragonfly-inspired liquid-metal actuator operating in real time"
                   />
                 </div>
               </Link>
@@ -58,24 +60,24 @@ export default function ResearchPage() {
                 <h2 className="research-project-title">
                   <Link
                     className="research-project-title-link"
-                    to="/research/agrivoltaic-agrotunnel"
+                    to="/research/soft-robotics"
                   >
-                    Agricultural Robotics and Computer Vision
+                    Soft Robotics
                   </Link>
                 </h2>
 
                 <p className="research-project-description">
-                  I conducted in-person research in Canada in summer 2024 with
-                  the Free Appropriate Sustainable Technology (FAST) Research
-                  Group. I formed and now lead a University of Michigan team
-                  collaborating remotely on computer vision to track plant
-                  growth and predict harvest yields.
+                  My soft-robotics research focuses on liquid-metal actuators
+                  for fast, compliant, and adaptive motion. I prepared hydrogel
+                  and SIS materials, conducted KOH and EGaIn experiments, and
+                  used computer vision to quantify actuator deformation and
+                  movement.
                 </p>
 
                 <Link
                   className="research-project-details-link"
-                  to="/research/agrivoltaic-agrotunnel"
-                  aria-label="View Agricultural Robotics and Computer Vision research details"
+                  to="/research/soft-robotics"
+                  aria-label="View Soft Robotics research details"
                 >
                   View Research Details
                   <span
@@ -143,23 +145,21 @@ export default function ResearchPage() {
               </div>
             </article>
 
-            <article className="research-project" id="liquid-metal-actuators">
+            <article className="research-project" id="sustainable-agriculture">
               <Link
                 className="research-project-media-link"
-                to="/research/soft-robotics"
-                aria-label="View Soft Robotics research details"
+                to="/research/agrivoltaic-agrotunnel"
+                aria-label="View Agricultural Robotics and Computer Vision research details"
               >
                 <div className="research-project-media">
-                  <video
-                    key="dragonfly2-video"
-                    className="research-project-video"
-                    src={`${publicUrl}/Dragonfly2.mp4`}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="Dragonfly-inspired liquid-metal actuator operating in real time"
+                  <img
+                    className="research-project-image"
+                    src={`${publicUrl}/agrotunnel/Lettuce.png`}
+                    alt="Vertical lettuce wall and hanging grow lights inside the Agrivoltaic Agrotunnel"
+                    width={1280}
+                    height={1707}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </Link>
@@ -168,24 +168,24 @@ export default function ResearchPage() {
                 <h2 className="research-project-title">
                   <Link
                     className="research-project-title-link"
-                    to="/research/soft-robotics"
+                    to="/research/agrivoltaic-agrotunnel"
                   >
-                    Soft Robotics
+                    Agricultural Robotics and Computer Vision
                   </Link>
                 </h2>
 
                 <p className="research-project-description">
-                  My soft-robotics research focuses on liquid-metal actuators
-                  for fast, compliant, and adaptive motion. I prepared hydrogel
-                  and SIS materials, conducted KOH and EGaIn experiments, and
-                  used computer vision to quantify actuator deformation and
-                  movement.
+                  I conducted in-person research in Canada in summer 2024 with
+                  the Free Appropriate Sustainable Technology (FAST) Research
+                  Group. I formed and now lead a University of Michigan team
+                  collaborating remotely on computer vision to track plant
+                  growth and predict harvest yields.
                 </p>
 
                 <Link
                   className="research-project-details-link"
-                  to="/research/soft-robotics"
-                  aria-label="View Soft Robotics research details"
+                  to="/research/agrivoltaic-agrotunnel"
+                  aria-label="View Agricultural Robotics and Computer Vision research details"
                 >
                   View Research Details
                   <span
