@@ -41,7 +41,7 @@
 /* The university logos sit beside the text on wider screens. */
 @media (min-width: 1381px) {
   #root #about .greeting-text-p {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .education-section {
@@ -60,5 +60,28 @@
       width: 8.5rem;
       height: 8.5rem;
     }
+  }
+}
+
+/* Phone typography for About, Education and Research Appointments */
+@media (max-width: 767px) {
+  #root #about .greeting-text-p {
+    font-size: clamp(14px, 3.7vw, 15px);
+  }
+
+  #root .education-section {
+    --school-size: clamp(17px, 4.6vw, 18px);
+    --detail-size: clamp(14px, 3.7vw, 15px);
+  }
+
+  #root .education-section .education-text-subHeader {
+    font-size: clamp(15px, 4vw, 16px);
+  }
+}
+
+/* Keep each advisor's name together where there is room beside the photo. */
+@media (min-width: 400px) and (max-width: 767px) {
+  #root #about .greeting-text-p a.education-bullet-link {
+    white-space: nowrap !important;
   }
 }

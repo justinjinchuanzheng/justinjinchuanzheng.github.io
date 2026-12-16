@@ -30,14 +30,14 @@ export default function Header() {
       visible: skillsSection.display
     },
     {
-      label: "Research",
-      href: "#/research",
-      visible: skillsSection.display
-    },
-    {
       label: "Courses",
       href: "#/courses",
       visible: achievementSection.display
+    },
+    {
+      label: "Research",
+      href: "#/research",
+      visible: skillsSection.display
     },
     {
       label: "Publications",
