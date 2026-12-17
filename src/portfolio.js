@@ -55,11 +55,7 @@ const greeting = {
       <ResearcherLink href="https://scholar.google.com/citations?user=1LyndUsAAAAJ&hl=en">
         Prof. Carmel Majidi
       </ResearcherLink>{" "}
-      and{" "}
-      <ResearcherLink href="https://scholar.google.com/citations?user=H0Sqw2QAAAAJ&hl=en">
-        Dr. Jiahe Liao
-      </ResearcherLink>{" "}
-      from Carnegie Mellon University, as well as{" "}
+      at Carnegie Mellon University and{" "}
       <ResearcherLink href="https://scholar.google.com/citations?user=SlDkd9AAAAAJ&hl=en">
         Prof. Xiwen Gong
       </ResearcherLink>{" "}
