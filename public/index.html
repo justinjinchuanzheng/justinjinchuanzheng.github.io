@@ -106,6 +106,18 @@
         }
       }
 
+      /* Tall phones: lift the seal and the complete hand drawing together. */
+      @media (max-width: 600px) and (max-aspect-ratio: 2/3) {
+        #root:empty::before {
+          top: calc(var(--seal-y) - 4%);
+        }
+
+        #root > .jjz-wear .wear-field {
+          top: -4vh;
+          top: -4dvh;
+        }
+      }
+
       /* Keep the grid and seal steady when React replaces the first paint. */
       #root > .jjz-wear {
         animation: none;
