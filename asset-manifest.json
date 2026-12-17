@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.4eaaed66.css",
+    "main.css": "/static/css/main.0a54f991.css",
     "main.js": "/static/js/main.2839e601.js",
     "static/css/794.9eef56d6.chunk.css": "/static/css/794.9eef56d6.chunk.css",
     "static/js/794.2d19b71d.chunk.js": "/static/js/794.2d19b71d.chunk.js",
@@ -26,7 +26,7 @@
     "static/media/saayaHealthLogo.webp": "/static/media/saayaHealthLogo.60b27d1f184fadfce43a.webp",
     "static/media/nextuLogo.webp": "/static/media/nextuLogo.e033dbfa4c58c0a906aa.webp",
     "static/media/talksCardBack.svg": "/static/media/talksCardBack.73ed1545d58273ba64b0.svg",
-    "main.4eaaed66.css.map": "/static/css/main.4eaaed66.css.map",
+    "main.0a54f991.css.map": "/static/css/main.0a54f991.css.map",
     "main.2839e601.js.map": "/static/js/main.2839e601.js.map",
     "794.9eef56d6.chunk.css.map": "/static/css/794.9eef56d6.chunk.css.map",
     "794.2d19b71d.chunk.js.map": "/static/js/794.2d19b71d.chunk.js.map",
@@ -42,7 +42,7 @@
     "64.a71ef462.chunk.js.map": "/static/js/64.a71ef462.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4eaaed66.css",
+    "static/css/main.0a54f991.css",
     "static/js/main.2839e601.js"
   ]
 }
