@@ -85,3 +85,19 @@
     white-space: nowrap !important;
   }
 }
+
+/* Homepage spacing for the two-column layout. */
+@media (min-width: 901px) {
+  #root .greet-main .video-background {
+    margin-bottom: clamp(4rem, 10.5vh, 5.5rem);
+  }
+
+  #root #education.education-section {
+    margin-top: 2.25rem;
+  }
+
+  /* The last appointment already has a divider and space below it. */
+  #root #research-appointments + #skills.research-highlights {
+    padding-top: 0.5rem;
+  }
+}
