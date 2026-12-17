@@ -27,19 +27,34 @@ function App() {
   const [isDark] = useLocalStorage("isDark", true);
   const [showIntro, setShowIntro] = useState(splashScreen.enabled);
 
+  // Clean up empty fragments left by old homepage links and redirects.
+  React.useLayoutEffect(() => {
+    function cleanHome() {
+      const {href, hash} = window.location;
+      if (!hash && href.endsWith("#")) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          href.slice(0, -1)
+        );
+      }
+    }
+
+    cleanHome();
+    window.addEventListener("hashchange", cleanHome);
+    return () => window.removeEventListener("hashchange", cleanHome);
+  }, []);
+
   useEffect(() => {
     if (!showIntro) return;
 
-    const timer = setTimeout(
-      () => setShowIntro(false),
-      splashScreen.duration
-    );
+    const timer = setTimeout(() => setShowIntro(false), splashScreen.duration);
 
     return () => clearTimeout(timer);
   }, [showIntro]);
 
   return (
-    <HashRouter>
+    <HashRouter hashType="noslash">
       {showIntro ? (
         <StyleProvider value={{isDark}}>
           <SplashScreen />

@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useRef, useState} from "react";
-import {useLocation} from "react-router-dom";
+import {Link, useHistory, useLocation} from "react-router-dom";
 import Headroom from "react-headroom";
 import "./Header.scss";
 import "./EmailLink.css";
@@ -36,6 +36,7 @@ function currentPage(pathname) {
 
 export default function Header() {
   const {isDark} = useContext(StyleContext);
+  const history = useHistory();
   const {pathname} = useLocation();
   const active = currentPage(pathname);
   const [open, setOpen] = useState(false);
@@ -76,12 +77,8 @@ export default function Header() {
 
   function goToTop() {
     closeMenu();
-    const changeRoute = window.location.hash !== "#/about";
-    if (changeRoute) window.location.hash = "#/about";
-    setTimeout(
-      () => window.scrollTo({top: 0, behavior: "smooth"}),
-      changeRoute ? 400 : 0
-    );
+    if (pathname !== "/") history.push("/");
+    window.scrollTo({top: 0, behavior: "smooth"});
   }
 
   function navigate(event, slug) {
@@ -90,7 +87,7 @@ export default function Header() {
     closeMenu();
     if (slug !== "about") return;
     // Main scrolls when the route changes. Repeated About clicks need a scroll too.
-    if (window.location.hash === "#/about") {
+    if (pathname === "/about") {
       event.preventDefault();
       const section = document.getElementById("about");
       if (section) section.scrollIntoView({behavior: "smooth", block: "start"});
@@ -138,15 +135,15 @@ export default function Header() {
         <nav id="jz-pages" className="jz-pages" aria-label="Main navigation">
           <div className="jz-page-list">
             {links.map(([label, slug]) => (
-              <a
+              <Link
                 key={slug}
                 className="jz-page-link"
                 aria-current={active === slug ? "page" : undefined}
-                href={`#/${slug}`}
+                to={`/${slug}`}
                 onClick={event => navigate(event, slug)}
               >
                 <span>{label}</span>
-              </a>
+              </Link>
             ))}
             <NavigationSignal open={open} page={active} dark={isDark} />
           </div>
