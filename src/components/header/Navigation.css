@@ -1,0 +1,349 @@
+/* Header only. Keep the existing email button and page artwork. */
+.header.jz-navigation {
+  --jz-ink: #102d49;
+  --jz-desc: #3c5870;
+  --jz-selected: #064a75;
+  --jz-gold: #a57315;
+  --jz-divider: #87a4bb;
+}
+
+.header.jz-navigation.dark-menu {
+  --jz-ink: #f9fcff;
+  --jz-desc: #bed0df;
+  --jz-selected: #ffcc42;
+  --jz-gold: #ffcc42;
+  --jz-divider: #7191aa;
+}
+
+.header.jz-navigation > button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--jz-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header.jz-navigation .logo-title {
+  color: var(--jz-ink);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.jz-navigation .logo-title > span:first-child {
+  -webkit-text-stroke: 0.018em;
+}
+
+.jz-navigation .jz-page-link {
+  box-sizing: border-box;
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+  color: var(--jz-ink);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.16s ease-out;
+}
+
+.jz-navigation .jz-page-link > span {
+  display: block;
+  position: relative;
+}
+
+.jz-navigation .jz-page-link[aria-current] {
+  color: var(--jz-selected);
+  -webkit-text-stroke: 0.018em;
+}
+
+.jz-navigation :is(button, .jz-page-link):focus-visible {
+  outline: 2px solid var(--jz-selected);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.jz-navigation .jz-nav-toggle,
+.jz-navigation .jz-nav-art {
+  display: none;
+}
+
+/* The desktop grid and header height are defined by the blueprint theme. */
+@media (min-width: 768px) {
+  #root .header.jz-navigation .logo-title {
+    display: flex;
+    align-items: center;
+    font-size: clamp(18px, 1.8vw, 30px);
+    white-space: nowrap;
+  }
+  .jz-navigation .logo-divider {
+    display: block;
+    height: 0.87em;
+    border-left: 1px solid var(--jz-divider);
+    margin-inline: 0.61em;
+  }
+  .jz-navigation .logo-description {
+    font-size: 0.8em;
+    color: var(--jz-desc);
+  }
+  .jz-navigation .jz-pages {
+    margin-left: auto;
+    min-width: 0;
+  }
+  .jz-navigation .jz-page-list {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .jz-navigation .jz-page-link {
+    padding: 10px 0.91vw;
+    font-size: clamp(15px, 1.25vw, 19px);
+  }
+  .jz-navigation .jz-page-link > span::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -7px;
+    height: 2px;
+    background: var(--jz-gold);
+    border-radius: 1px;
+    transform: scaleX(0);
+    transition: transform 0.16s ease-out;
+  }
+  .jz-navigation .jz-page-link[aria-current] > span::after,
+  .jz-navigation .jz-page-link:focus-visible > span::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 890px) {
+  .jz-navigation .jz-page-link {
+    padding-inline: 0.72vw;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .jz-navigation .jz-page-link:hover {
+    color: var(--jz-selected);
+  }
+  .jz-navigation .jz-page-link:hover > span::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Narrow screens. This layer sits below the bar, outside Headroom's height. */
+@media (max-width: 767px) {
+  .header.jz-navigation {
+    --jz-rule: #a7bfd1;
+    --jz-menu-bg: linear-gradient(
+      90deg,
+      #f0f6fa,
+      #f6fafc 38%,
+      #e1eff8 82%,
+      #eaf3fa
+    );
+    --jz-mesh: rgba(34, 95, 139, 0.075);
+    --jz-dot: rgba(34, 95, 139, 0.14);
+    --jz-spot: #523200;
+  }
+  .header.jz-navigation.dark-menu {
+    --jz-rule: #405a70;
+    --jz-menu-bg: linear-gradient(
+      90deg,
+      #102338,
+      #0e2033 38%,
+      #112d47 82%,
+      #10283e
+    );
+    --jz-mesh: rgba(125, 200, 242, 0.046);
+    --jz-dot: rgba(155, 211, 243, 0.1);
+    --jz-spot: #fff5c6;
+  }
+  .jz-navigation .logo-description {
+    letter-spacing: 0;
+  }
+  .jz-navigation .jz-nav-toggle {
+    display: grid;
+    place-items: center;
+    grid-row: 1;
+    grid-column: 3;
+    width: 44px;
+    height: 48px;
+  }
+  .jz-navigation .jz-nav-toggle span,
+  .jz-navigation .jz-nav-toggle span::before,
+  .jz-navigation .jz-nav-toggle span::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, background-color 0.15s ease;
+  }
+  .jz-navigation .jz-nav-toggle span::before,
+  .jz-navigation .jz-nav-toggle span::after {
+    content: "";
+    position: absolute;
+    transform: translateY(-5.5px);
+  }
+  .jz-navigation .jz-nav-toggle span::after {
+    transform: translateY(5.5px);
+  }
+  .jz-navigation.jz-nav-open .jz-nav-toggle span {
+    background: transparent;
+  }
+  .jz-navigation.jz-nav-open .jz-nav-toggle span::before {
+    transform: rotate(45deg);
+  }
+  .jz-navigation.jz-nav-open .jz-nav-toggle span::after {
+    transform: rotate(-45deg);
+  }
+  .jz-navigation .jz-pages {
+    position: absolute;
+    grid-column: auto;
+    inset: 100% 0 auto;
+    background: var(--jz-menu-bg);
+    color: var(--jz-ink);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 200ms ease-out, opacity 160ms ease,
+      visibility 0s linear 200ms;
+  }
+  .jz-navigation.jz-nav-open .jz-pages {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  .jz-navigation .jz-pages::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--jz-dot) 1px, transparent 1.4px)
+        4px 4px / 48px 48px,
+      linear-gradient(var(--jz-mesh) 1px, transparent 1px) 4px 4px / 24px 24px,
+      linear-gradient(90deg, var(--jz-mesh) 1px, transparent 1px) 4px 4px / 24px
+        24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 18%, black 70%);
+    mask-image: linear-gradient(90deg, transparent 18%, black 70%);
+    pointer-events: none;
+  }
+  .jz-navigation .jz-pages::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--fillet, #d8b45f),
+      var(--ruling, #466f89) 28%,
+      var(--ruling, #466f89) 72%,
+      var(--fillet, #d8b45f)
+    );
+    pointer-events: none;
+  }
+  .jz-navigation .jz-page-list {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+    max-height: calc(100vh - var(--head, 76px));
+    max-height: calc(
+      100dvh - var(--head, 76px) - env(safe-area-inset-bottom, 0px)
+    );
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .jz-navigation .jz-page-link {
+    --jz-inset: clamp(18px, 6vw, 26px);
+    width: 100%;
+    min-height: clamp(54px, 14.1vw, 62px);
+    padding: 10px var(--jz-inset);
+    font-size: clamp(17px, 4.55vw, 20px);
+    -webkit-text-stroke: 0.005em;
+  }
+  .jz-navigation .jz-page-link[aria-current] {
+    -webkit-text-stroke: 0.023em;
+  }
+  .jz-navigation .jz-page-link + .jz-page-link::before {
+    content: "";
+    position: absolute;
+    left: var(--jz-inset);
+    width: 48%;
+    top: 0;
+    height: 1px;
+    opacity: 0.76;
+    background: linear-gradient(90deg, var(--jz-rule), transparent);
+  }
+  .jz-navigation .jz-page-link:active {
+    background: rgba(116, 173, 208, 0.12);
+  }
+  .jz-navigation .jz-nav-art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    color: var(--jz-gold);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .jz-nav-pulse,
+  .jz-nav-ring {
+    opacity: 0;
+  }
+  .jz-nav-open .jz-nav-pulse {
+    stroke: var(--jz-spot);
+    filter: drop-shadow(0 0 3px var(--jz-gold));
+    animation: jz-trace 0.58s linear 0.2s 1;
+  }
+  .jz-nav-open .jz-nav-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: jz-pinch 0.24s ease-out 0.78s 1;
+  }
+}
+
+@keyframes jz-trace {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes jz-pinch {
+  from {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jz-navigation .jz-pages,
+  .jz-navigation .jz-nav-toggle span,
+  .jz-navigation .jz-nav-toggle span::before,
+  .jz-navigation .jz-nav-toggle span::after,
+  .jz-navigation .jz-page-link,
+  .jz-navigation .jz-page-link > span::after {
+    transition: none;
+  }
+  .jz-nav-open .jz-nav-pulse,
+  .jz-nav-open .jz-nav-ring {
+    animation: none;
+  }
+}

@@ -1,8 +1,11 @@
-import React, {useContext} from "react";
+import React, {useContext, useEffect, useRef, useState} from "react";
+import {useLocation} from "react-router-dom";
 import Headroom from "react-headroom";
 import "./Header.scss";
 import "./EmailLink.css";
+import "./Navigation.css";
 import EmailLink from "./EmailLink";
+import NavigationSignal from "./NavigationSignal";
 import StyleContext from "../../contexts/StyleContext";
 import umichLogo from "../../assets/images/umichLogo.png";
 import {
@@ -14,157 +17,140 @@ import {
   publicationsInfo
 } from "../../portfolio";
 
+const links = [
+  ["About", "about", skillsSection],
+  ["Courses", "courses", achievementSection],
+  ["Research", "research", skillsSection],
+  ["Publications", "publications", publicationsInfo],
+  ["Blogs", "blogs", blogSection],
+  ["Talks", "talks", talkSection],
+  ["Resume", "resume", resumeSection]
+].filter(([, , section]) => section.display);
+
+function currentPage(pathname) {
+  const segment = pathname.split("/")[1];
+  if (!segment || segment === "education") return "about";
+  if (segment === "achievements") return "courses";
+  return segment;
+}
+
 export default function Header() {
   const {isDark} = useContext(StyleContext);
+  const {pathname} = useLocation();
+  const active = currentPage(pathname);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const header = useRef(null);
+  const closeMenu = () => setOpen(false);
 
-  const closeMenu = () => {
-    const menu = document.getElementById("menu-btn");
-    if (menu) menu.checked = false;
-  };
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-  const menuLinks = [
-    {
-      label: "About",
-      href: "#/about",
-      section: "about",
-      visible: skillsSection.display
-    },
-    {
-      label: "Courses",
-      href: "#/courses",
-      visible: achievementSection.display
-    },
-    {
-      label: "Research",
-      href: "#/research",
-      visible: skillsSection.display
-    },
-    {
-      label: "Publications",
-      href: "#/publications",
-      visible: publicationsInfo.display
-    },
-    {
-      label: "Blogs",
-      href: "#/blogs",
-      visible: blogSection.display
-    },
-    {
-      label: "Talks",
-      href: "#/talks",
-      visible: talkSection.display
-    },
-    {
-      label: "Resume",
-      href: "#/resume",
-      visible: resumeSection.display
+  useEffect(() => {
+    if (!open) return;
+    function outside(event) {
+      if (header.current && !header.current.contains(event.target))
+        setOpen(false);
     }
-  ];
-
-  const scrollToSection = (sectionId, delay = 0) => {
-    setTimeout(() => {
-      const section = document.getElementById(sectionId);
-
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
+    function escape(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        if (toggle.current) toggle.current.focus();
       }
-    }, delay);
-  };
-
-  const goToRouteAndScroll = (event, route, sectionId) => {
-    event.preventDefault();
-
-    if (window.location.hash !== route) {
-      window.location.hash = route;
-      scrollToSection(sectionId, 400);
-    } else {
-      scrollToSection(sectionId, 50);
     }
-  };
+    function resize() {
+      if (window.matchMedia("(min-width: 768px)").matches) setOpen(false);
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("resize", resize);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("resize", resize);
+    };
+  }, [open]);
 
-  const goToTop = () => {
+  function goToTop() {
     closeMenu();
-    if (window.location.hash !== "#/about") {
-      window.location.hash = "#/about";
+    const changeRoute = window.location.hash !== "#/about";
+    if (changeRoute) window.location.hash = "#/about";
+    setTimeout(
+      () => window.scrollTo({top: 0, behavior: "smooth"}),
+      changeRoute ? 400 : 0
+    );
+  }
 
-      setTimeout(() => {
-        window.scrollTo({top: 0, behavior: "smooth"});
-      }, 400);
-    } else {
-      window.scrollTo({top: 0, behavior: "smooth"});
+  function navigate(event, slug) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+      return;
+    closeMenu();
+    if (slug !== "about") return;
+    // Main scrolls when the route changes. Repeated About clicks need a scroll too.
+    if (window.location.hash === "#/about") {
+      event.preventDefault();
+      const section = document.getElementById("about");
+      if (section) section.scrollIntoView({behavior: "smooth", block: "start"});
     }
-  };
+  }
 
   return (
-    <Headroom>
+    <Headroom onUnpin={closeMenu}>
       <header
-        className={
-          isDark ? "dark-menu header jz-email-header" : "header jz-email-header"
-        }
+        ref={header}
+        className={`header jz-email-header jz-navigation${
+          isDark ? " dark-menu" : ""
+        }${open ? " jz-nav-open" : ""}`}
       >
-        <div
+        <button
           className="logo"
+          type="button"
           onClick={goToTop}
-          onKeyDown={event => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              goToTop();
-            }
-          }}
-          role="button"
-          tabIndex={0}
-          style={{cursor: "pointer"}}
+          aria-label="Justin J. Zheng, back to top"
         >
           <img
             src={umichLogo}
             alt="University of Michigan logo"
             style={{height: "80px", marginRight: "12px"}}
           />
-
           <span className="logo-title">
             <span>Justin J. Zheng</span>
-            <span className="logo-divider">{" | "}</span>
+            <span className="logo-divider" aria-hidden="true" />
             <span className="logo-description">Research Portfolio</span>
           </span>
-        </div>
+        </button>
 
-        <input
-          className="menu-btn"
-          type="checkbox"
-          id="menu-btn"
-          aria-label="Toggle navigation menu"
-        />
-
-        <label
-          className="menu-icon"
-          htmlFor="menu-btn"
-          aria-label="Navigation menu"
+        <button
+          ref={toggle}
+          type="button"
+          className="jz-nav-toggle"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="jz-pages"
+          onClick={() => setOpen(value => !value)}
         >
-          <span className={isDark ? "navicon navicon-dark" : "navicon"} />
-        </label>
+          <span aria-hidden="true" />
+        </button>
 
-        <ul className={isDark ? "dark-menu menu" : "menu"}>
-          {menuLinks
-            .filter(link => link.visible)
-            .map(link => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  onClick={event => {
-                    closeMenu();
-                    if (link.section) {
-                      goToRouteAndScroll(event, link.href, link.section);
-                    }
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
+        <nav id="jz-pages" className="jz-pages" aria-label="Main navigation">
+          <div className="jz-page-list">
+            {links.map(([label, slug]) => (
+              <a
+                key={slug}
+                className="jz-page-link"
+                aria-current={active === slug ? "page" : undefined}
+                href={`#/${slug}`}
+                onClick={event => navigate(event, slug)}
+              >
+                <span>{label}</span>
+              </a>
             ))}
-        </ul>
+            <NavigationSignal open={open} page={active} dark={isDark} />
+          </div>
+        </nav>
 
         <EmailLink className="jz-email-link" onClick={closeMenu} />
       </header>
