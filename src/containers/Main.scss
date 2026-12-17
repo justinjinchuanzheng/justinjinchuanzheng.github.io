@@ -101,3 +101,42 @@
     padding-top: 0.5rem;
   }
 }
+
+/* Phone spacing between the last appointment and Selected Work. */
+@media (max-width: 767px) {
+  #root #research-appointments + #skills.research-highlights {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Use the short award title only on phones. */
+.mobile-award .award-phone-title {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-award .award-tablet-caption {
+    display: none;
+  }
+
+  .mobile-award .award-phone-title {
+    display: block;
+    color: #00274c;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.36;
+  }
+
+  .dark-mode .mobile-award .award-phone-title {
+    color: #d4e1eb;
+  }
+
+  #root .mobile-award figcaption > a {
+    font-size: clamp(12px, 3.15vw, 13px);
+    font-weight: 400;
+  }
+
+  .mobile-award figcaption > a > span:last-child {
+    -webkit-text-stroke: 0.25px;
+  }
+}

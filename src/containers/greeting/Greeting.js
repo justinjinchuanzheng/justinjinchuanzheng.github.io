@@ -87,7 +87,14 @@ function MobileAward({isDark}) {
         </svg>
       </a>
       <figcaption>
-        Michigan Engineering award, March 2026
+        <span className="award-phone-title">
+          2026 Academic
+          <br />
+          Achievement Award
+        </span>
+        <span className="award-tablet-caption">
+          Michigan Engineering award, March 2026
+        </span>
         <a
           href={awardPost}
           target="_blank"
