@@ -50,12 +50,16 @@ const greeting = {
   title: "Justin Jinchuan Zheng",
   subTitle: (
     <>
-      I am a senior undergraduate student majoring in Robotics at the University
-      of Michigan. My current research advisors include{" "}
+      I received my B.S.E. in Robotics from the University of Michigan. My
+      current research advisors include{" "}
       <ResearcherLink href="https://scholar.google.com/citations?user=1LyndUsAAAAJ&hl=en">
         Prof. Carmel Majidi
       </ResearcherLink>{" "}
-      at Carnegie Mellon University and{" "}
+      and{" "}
+      <ResearcherLink href="https://scholar.google.com/citations?user=H0Sqw2QAAAAJ&hl=en">
+        Dr. Jiahe Liao
+      </ResearcherLink>{" "}
+      from Carnegie Mellon University, as well as{" "}
       <ResearcherLink href="https://scholar.google.com/citations?user=SlDkd9AAAAAJ&hl=en">
         Prof. Xiwen Gong
       </ResearcherLink>{" "}
@@ -116,10 +120,19 @@ const educationInfo = {
   schools: [
     {
       schoolName: "University of Michigan, Ann Arbor",
-      college: "College of Engineering, Robotics Institute",
+      college: "College of Engineering, Department of Robotics",
       logo: require("./assets/images/umichLogo.png"),
       subHeader: "Bachelor of Science in Engineering, Robotics",
-      duration: "Expected April 2027",
+      duration: (
+        <span className="education-dates">
+          <time dateTime="2026-12">December 2026</time>
+          <span className="education-dot"> · </span>
+          <span className="education-conferral">
+            Degree Conferral Date —{" "}
+            <time dateTime="2027-04">April&nbsp;2027</time>
+          </span>
+        </span>
+      ),
       desc: "",
       descBullets: [
         {

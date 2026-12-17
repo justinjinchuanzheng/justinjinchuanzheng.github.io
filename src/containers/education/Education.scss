@@ -174,3 +174,14 @@
 .dark-mode .education-section .subTitle {
   color: #ffffff !important;
 }
+
+/* Keep the degree date together on narrow screens. */
+@media (max-width: 500px) {
+  .education-dates .education-dot {
+    display: none;
+  }
+
+  .education-dates .education-conferral {
+    display: block;
+  }
+}
