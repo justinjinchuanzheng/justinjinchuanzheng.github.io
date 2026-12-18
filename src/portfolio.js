@@ -63,11 +63,13 @@ const greeting = {
       Appropriate Sustainable Technology (FAST) Research Group in Canada, where
       I continue to collaborate with{" "}
       <ResearcherLink href="https://scholar.google.com/citations?user=QZ8lPxwAAAAJ&hl=en">
-        Prof. Joshua Pearce
+        Prof. Joshua M. Pearce
       </ResearcherLink>
       <span style={{marginLeft: "-0.2rem"}}>.</span>
-      <br />
-      <br />
+      <span className="bio-paragraph-gap">
+        <br />
+        <br />
+      </span>
       My research interests focus on wearable robotics and electronics, as well
       as soft functional materials. I am particularly interested in how material
       design and electronic integration can improve sensing and actuation in
@@ -116,7 +118,12 @@ const educationInfo = {
   schools: [
     {
       schoolName: "University of Michigan, Ann Arbor",
-      college: "College of Engineering, Department of Robotics",
+      college: (
+        <>
+          College of Engineering
+          <span className="education-department">, Department of Robotics</span>
+        </>
+      ),
       logo: require("./assets/images/umichLogo.png"),
       subHeader: "Bachelor of Science in Engineering, Robotics",
       duration: (

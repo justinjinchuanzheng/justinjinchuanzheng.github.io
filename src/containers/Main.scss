@@ -140,3 +140,43 @@
     -webkit-text-stroke: 0.25px;
   }
 }
+
+/* Mobile About layout and compact profile links. */
+@media (max-width: 767px) {
+  #root #about .mobile-award {
+    width: 38%;
+    min-width: 124px;
+  }
+
+  #root #about .greeting-text-p a.education-bullet-link {
+    display: inline-block !important;
+    max-width: 100%;
+  }
+
+  #about .bio-paragraph-gap {
+    display: block;
+    height: calc(1.53em + 5px);
+  }
+
+  #about .bio-paragraph-gap br,
+  #education .education-department {
+    display: none;
+  }
+
+  #root #about .greeting-profile-links {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 230px;
+    margin-inline: 0;
+    gap: 10px;
+  }
+
+  #root #about .greeting-cta {
+    min-height: 46px;
+    padding: 9px 12px;
+    column-gap: 6px;
+  }
+
+  #root #education.education-section {
+    margin-top: calc(1.75rem + 8px);
+  }
+}
