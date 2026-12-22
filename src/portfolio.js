@@ -257,7 +257,7 @@ const publicationsInfo = {
       authors:
         "Justin Jinchuan Zheng*, Hansheng Liu*, Marcus Wu, Haotian Li, Anna Stuhlmacher, Ana Dyreson, and Joshua M. Pearce.",
       status: "Manuscript submitted to",
-      journal: "Computers and Electronics in Agriculture",
+      journal: "Engineering Applications of Artificial Intelligence",
       authorNote: "Equal contribution.",
       year: "2026"
     },
