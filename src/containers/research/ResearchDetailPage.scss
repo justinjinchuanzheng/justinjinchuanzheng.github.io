@@ -149,4 +149,8 @@
   .hydrogel-project .skills-video-block {
     flex-basis: 100%;
   }
+
+  #wearable-electronics-detail ~ * p.skills-text {
+    line-height: 1.4;
+  }
 }
