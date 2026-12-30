@@ -137,25 +137,31 @@ export default function WearableElectronicsResearchSection({isDark}) {
           <div className="synaptic-video-grid">
             <img
               className="skills-sem-img"
+              src={`${publicUrl}/hydrogel-demo.webp`}
+              width="796"
+              height="994"
+              style={{
+                aspectRatio: "2048 / 1315",
+                objectFit: "cover",
+                objectPosition: "center 58%"
+              }}
+              alt="A translucent hydrogel sample held between two fingertips."
+            />
+            <img
+              className="skills-sem-img"
               src={`${publicUrl}/hydrogel-film.webp`}
               width="2048"
               height="1315"
+              style={{aspectRatio: "2048 / 1315", objectFit: "cover"}}
               alt="Gloved fingers bending a transparent film patterned with gold-colored strips."
             />
-            {/* Temporary photos. Replace the next two sources and alt texts. */}
             <img
               className="skills-sem-img"
-              src={`${publicUrl}/hydrogel-film.webp`}
-              width="2048"
-              height="1315"
-              alt=""
-            />
-            <img
-              className="skills-sem-img"
-              src={`${publicUrl}/hydrogel-film.webp`}
-              width="2048"
-              height="1315"
-              alt=""
+              src={`${publicUrl}/wearable-biosensor.webp`}
+              width="592"
+              height="508"
+              style={{aspectRatio: "2048 / 1315", objectFit: "cover"}}
+              alt="A flexible biosensor wrapped around a finger."
             />
           </div>
 
