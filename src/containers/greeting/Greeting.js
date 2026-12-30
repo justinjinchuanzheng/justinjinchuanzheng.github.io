@@ -146,7 +146,7 @@ export default function Greeting() {
             muted
             playsInline
             preload="auto"
-            poster={process.env.PUBLIC_URL + "/MetalPoster.png"}
+            poster={process.env.PUBLIC_URL + "/MetalPoster.webp"}
           >
             <source
               src={process.env.PUBLIC_URL + "/Metal.mp4"}
