@@ -177,6 +177,15 @@ const publicationsInfo = {
 
   publications: [
     {
+      title:
+        "Computer Vision for Mapping Crystalline Domains and Assigning Zone Axes in HRTEM Images of C₆₀ and C₇₀ Films",
+      authors:
+        "Justin Jinchuan Zheng*, Hansheng Liu*, Zirui Zhou, Zach Pizzo, Xiwen Gong.",
+      status: "Manuscript in preparation",
+      authorNote: "Equal contribution.",
+      year: "2026"
+    },
+    {
       title: "Aggregation of ETL Drives Mechanical Failure in p-i-n devices",
       authors:
         "Zirui Zhou*, Zach Pizzo*, Ally Hurd, Justin Jinchuan Zheng, Hansheng Liu, Mahsa Barzgarvishlaghi, Madhuja Layek, Muzhi Li, Nicholas Rolston, Stephen R. Forrest, Neil P. Dasgupta, Xiwen Gong.",
