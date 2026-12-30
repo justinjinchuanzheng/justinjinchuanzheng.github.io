@@ -159,7 +159,9 @@ const css = `
   .jz-sheets {transition:top .2s ease-in-out}
 }
 @media(min-width:769px) {
-  #root .research-project {grid-template-columns:34% minmax(0,1fr);gap:3vw}
+  #root .research-project-video, #root .research-project-image {aspect-ratio:2963/1924;object-fit:cover}
+  #root #liquid-metal-actuators .research-project-video {object-position:90% center}
+  #root .research-project {grid-template-columns:35% minmax(0,1fr);gap:calc(3vw - 1%)}
 }
 @media(max-width:900px) {
   /* Keep the two side columns on tablets. */
