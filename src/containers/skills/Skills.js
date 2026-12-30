@@ -1,4 +1,5 @@
-import React, {useContext, useEffect} from "react";
+import React, {useContext} from "react";
+import AboutVideo from "../AboutVideo";
 import {Link} from "react-router-dom";
 import {Fade} from "react-reveal";
 import {skillsSection} from "../../portfolio";
@@ -8,7 +9,6 @@ import "./ResearchHighlights.scss";
 
 export default function Skills() {
   const {isDark} = useContext(StyleContext);
-  const publicUrl = process.env.PUBLIC_URL || "";
 
   const researchHighlights = [
     {
@@ -35,42 +35,6 @@ export default function Skills() {
         "Axisymmetric liquid-metal hydrogel muscle operating in real time"
     }
   ];
-
-  useEffect(() => {
-    const videos = Array.from(document.querySelectorAll("#skills video"));
-
-    if (!("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          const video = entry.target;
-
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      {
-        rootMargin: "1200px 0px",
-        threshold: 0.01
-      }
-    );
-
-    videos.forEach(video => {
-      video.muted = true;
-      video.playsInline = true;
-      observer.observe(video);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
 
   if (!skillsSection.display) {
     return null;
@@ -106,20 +70,7 @@ export default function Skills() {
                 key={highlight.title}
               >
                 <div className="research-highlight-media">
-                  <video
-                    className="research-highlight-video"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label={highlight.ariaLabel}
-                  >
-                    <source
-                      src={`${publicUrl}/${highlight.video}`}
-                      type="video/mp4"
-                    />
-                  </video>
+                  <AboutVideo file={highlight.video} label={highlight.ariaLabel} />
                 </div>
 
                 <h2 className="research-highlight-title">{highlight.title}</h2>

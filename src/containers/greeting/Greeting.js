@@ -4,20 +4,33 @@ import "./Greeting.scss";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
 import {greeting} from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
-import profileImage from "../../assets/images/Award.png";
-import appropediaLogo from "../../assets/images/AppropediaLogo.png";
+import AboutVideo from "../AboutVideo";
+
+const media = (process.env.PUBLIC_URL || "") + "/about-media/";
+const profileImage = media + "Award.webp";
+const appropediaLogo = media + "AppropediaLogo.webp";
 
 const awardPost =
   "https://www.linkedin.com/feed/update/urn:li:activity:7451976673643880448/";
 
 function AwardDetails({isDark}) {
+  // Mount the picture sources before offering the fallback to the browser.
+  const [fallback, setFallback] = React.useState();
+  React.useEffect(() => setFallback(profileImage), []);
   return (
     <>
-      <img
-        src={profileImage}
-        alt="Justin Zheng with Associate Dean Kevin Pipe"
-        className="greeting-profile-image"
-      />
+      <picture style={{display: "contents"}}>
+        <source type="image/avif" srcSet={media + "Award.avif"} />
+        <img
+          src={fallback}
+          width="2048"
+          height="1365"
+          loading="lazy"
+          decoding="async"
+          alt="Justin Zheng with Associate Dean Kevin Pipe"
+          className="greeting-profile-image"
+        />
+      </picture>
 
       <div
         className={`greeting-image-caption ${
@@ -52,10 +65,12 @@ function AwardDetails({isDark}) {
 
 function MobileAward({isDark}) {
   const awardDialog = React.useRef(null);
+  const [opened, setOpened] = React.useState(false);
   const openAward = event => {
     const dialog = awardDialog.current;
     if (dialog && typeof dialog.showModal === "function") {
       event.preventDefault();
+      setOpened(true);
       dialog.showModal();
     }
   };
@@ -69,7 +84,11 @@ function MobileAward({isDark}) {
         onClick={openAward}
       >
         <img
-          src={profileImage}
+          src={media + "Award-small.webp"}
+          width="864"
+          height="576"
+          loading="lazy"
+          decoding="async"
           alt="Justin Zheng with Associate Dean Kevin Pipe"
         />
         <svg
@@ -122,7 +141,7 @@ function MobileAward({isDark}) {
             Close <span aria-hidden="true">×</span>
           </button>
         </form>
-        <AwardDetails isDark={isDark} />
+        {opened && <AwardDetails isDark={isDark} />}
       </dialog>
     </figure>
   );
@@ -130,6 +149,21 @@ function MobileAward({isDark}) {
 
 export default function Greeting() {
   const {isDark} = useContext(StyleContext);
+
+  const [compact, setCompact] = React.useState(
+    () => window.matchMedia("(max-width: 900px)").matches
+  );
+
+  React.useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px)");
+    const update = () => setCompact(query.matches);
+    if (query.addEventListener) query.addEventListener("change", update);
+    else query.addListener(update);
+    return () => {
+      if (query.removeEventListener) query.removeEventListener("change", update);
+      else query.removeListener(update);
+    };
+  }, []);
 
   if (!greeting.displayGreeting) {
     return null;
@@ -139,20 +173,11 @@ export default function Greeting() {
     <Fade duration={300}>
       <div className="greet-main">
         <div className="video-background">
-          <video
-            className="video-background__video"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster={process.env.PUBLIC_URL + "/MetalPoster.webp"}
-          >
-            <source
-              src={process.env.PUBLIC_URL + "/Metal.mp4"}
-              type="video/mp4"
-            />
-          </video>
+          <AboutVideo
+            hero
+            file="Metal.mp4"
+            label="Liquid-metal actuator in motion"
+          />
 
           <p className="video-caption">
             Liquid-metal actuator research project led by Dr. Jiahe Liao.
@@ -167,7 +192,7 @@ export default function Greeting() {
               >
                 {greeting.title}
               </h1>
-              <MobileAward isDark={isDark} />
+              {compact && <MobileAward isDark={isDark} />}
 
               <p
                 className={
@@ -193,6 +218,8 @@ export default function Greeting() {
                   >
                     <img
                       src={appropediaLogo}
+                      decoding="async"
+                      loading="lazy"
                       alt=""
                       className="greeting-appropedia-logo"
                       width="24"
@@ -263,7 +290,7 @@ export default function Greeting() {
           </div>
 
           <div className="greeting-image-div">
-            <AwardDetails isDark={isDark} />
+            {!compact && <AwardDetails isDark={isDark} />}
           </div>
         </div>
       </div>

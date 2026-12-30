@@ -5,41 +5,137 @@ import "../skills/Skills.scss";
 export default function SoftRoboticsResearchSection({isDark}) {
   const publicUrl = process.env.PUBLIC_URL || "";
 
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   useEffect(() => {
     const videos = Array.from(document.querySelectorAll("#skills video"));
+    const visible = new Map();
+    const load = video => {
+      if (video.dataset.src && !video.hasAttribute("src")) {
+        video.src = video.dataset.src;
+      }
+    };
 
-    if (!("IntersectionObserver" in window)) {
+    const play = video => {
+      if (document.hidden || video.controls) return;
+      video.play().catch(error => {
+        if (visible.has(video) && error.name !== "AbortError") {
+          video.controls = true;
+        }
+      });
+    };
+
+    function show(video) {
+      load(video);
+      visible.set(video, {
+        position: video.currentTime,
+        checked: performance.now(),
+        retried: false,
+        resume: document.hidden
+      });
+      play(video);
+    }
+
+    function hide(video) {
+      visible.delete(video);
+      video.pause();
+    }
+
+    for (const video of videos) {
+      video.muted = true;
+      video.playsInline = true;
+    }
+
+    // A poster and native controls let visitors start motion themselves.
+    if (reduceMotion) {
+      videos.forEach(load);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          const video = entry.target;
-
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
+    // A browser can report successful playback while frames have stopped.
+    // Retry once per visit to the viewport without reloading or seeking.
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      const now = performance.now();
+      visible.forEach((state, video) => {
+        if (video.controls) return;
+        if (
+          video.paused ||
+          video.seeking ||
+          video.ended ||
+          video.currentTime !== state.position
+        ) {
+          state.position = video.currentTime;
+          state.checked = now;
+          return;
+        }
+        const elapsed = now - state.checked;
+        if (video.readyState < 3) {
+          if (elapsed >= 10000) video.controls = true;
+        } else if (elapsed >= 4000) {
+          if (state.retried) {
+            video.controls = true;
           } else {
+            state.retried = true;
+            state.checked = now;
             video.pause();
+            play(video);
           }
+        }
+      });
+    }, 1500);
+
+    let preload;
+    let observer;
+    if ("IntersectionObserver" in window) {
+      preload = new IntersectionObserver(
+        entries => {
+          entries.forEach(({target, isIntersecting}) => {
+            if (isIntersecting) {
+              load(target);
+              preload.unobserve(target);
+            }
+          });
+        },
+        {rootMargin: "180px 0px"}
+      );
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (isIntersecting) show(target);
+          else hide(target);
         });
-      },
-      {
-        rootMargin: "1200px 0px",
-        threshold: 0.01
-      }
-    );
+      });
+      videos.forEach(video => {
+        if (video.dataset.src) preload.observe(video);
+        observer.observe(video);
+      });
+    } else {
+      videos.forEach(show);
+    }
 
-    videos.forEach(video => {
-      video.muted = true;
-      video.playsInline = true;
-      observer.observe(video);
-    });
-
-    return () => {
-      observer.disconnect();
+    const onVisibility = () => {
+      visible.forEach((state, video) => {
+        if (document.hidden) {
+          state.resume = !video.paused && !video.controls;
+          if (state.resume) video.pause();
+        } else if (state.resume) {
+          state.checked = performance.now();
+          state.resume = false;
+          play(video);
+        }
+      });
     };
-  }, []);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (preload) preload.disconnect();
+      if (observer) observer.disconnect();
+      visible.clear();
+    };
+  }, [reduceMotion]);
 
   return (
     <>
@@ -62,9 +158,18 @@ export default function SoftRoboticsResearchSection({isDark}) {
       <Fade duration={300}>
         <div className="skills-video-row">
           <div className="skills-video-block">
-            <video className="skills-video" autoPlay loop muted playsInline>
-              <source src={`${publicUrl}/Dragonfly.mp4`} type="video/mp4" />
-            </video>
+            <video
+              className="skills-video"
+              style={{aspectRatio: "16 / 9"}}
+              autoPlay={!reduceMotion}
+              preload={reduceMotion ? "none" : "auto"}
+              controls={reduceMotion}
+              loop
+              muted
+              playsInline
+              poster={`${publicUrl}/soft-posters/Dragonfly.webp`}
+              src={`${publicUrl}/Dragonfly.mp4`}
+            />
 
             <p className="skills-video-caption">
               Dragonfly-inspired liquid-metal actuator shown at 0.25x speed.
@@ -72,9 +177,18 @@ export default function SoftRoboticsResearchSection({isDark}) {
           </div>
 
           <div className="skills-video-block">
-            <video className="skills-video" autoPlay loop muted playsInline>
-              <source src={`${publicUrl}/Dragonfly2.mp4`} type="video/mp4" />
-            </video>
+            <video
+              className="skills-video"
+              style={{aspectRatio: "16 / 9"}}
+              autoPlay={!reduceMotion}
+              preload={reduceMotion ? "none" : "auto"}
+              controls={reduceMotion}
+              loop
+              muted
+              playsInline
+              poster={`${publicUrl}/soft-posters/Dragonfly2.webp`}
+              src={`${publicUrl}/Dragonfly2.mp4`}
+            />
 
             <p className="skills-video-caption">
               Dragonfly-inspired liquid-metal actuator operating in real time.
@@ -124,13 +238,15 @@ export default function SoftRoboticsResearchSection({isDark}) {
             <div className="skills-video-block">
               <video
                 className="skills-video-wide"
-                autoPlay
+                style={{aspectRatio: "16 / 9"}}
                 loop
                 muted
                 playsInline
-              >
-                <source src={`${publicUrl}/Actuator.mp4`} type="video/mp4" />
-              </video>
+                preload={reduceMotion ? "none" : "auto"}
+                controls={reduceMotion}
+                poster={`${publicUrl}/soft-posters/Actuator.webp`}
+                data-src={`${publicUrl}/Actuator.mp4`}
+              />
 
               <p className="skills-video-caption">
                 Axisymmetric liquid-metal hydrogel muscle operating in real
@@ -175,13 +291,15 @@ export default function SoftRoboticsResearchSection({isDark}) {
             <div className="skills-video-block">
               <video
                 className="skills-video-wide"
-                autoPlay
+                style={{aspectRatio: "16 / 9"}}
                 loop
                 muted
                 playsInline
-              >
-                <source src={`${publicUrl}/Tracking.mp4`} type="video/mp4" />
-              </video>
+                preload={reduceMotion ? "none" : "auto"}
+                controls={reduceMotion}
+                poster={`${publicUrl}/soft-posters/Tracking.webp`}
+                data-src={`${publicUrl}/Tracking.mp4`}
+              />
 
               <p className="skills-video-caption">
                 Image-based tracking overlay used to extract axial strain and
@@ -227,9 +345,17 @@ export default function SoftRoboticsResearchSection({isDark}) {
 
           <div className="synaptic-video-grid">
             <div className="skills-video-block">
-              <video className="skills-video" autoPlay loop muted playsInline>
-                <source src={`${publicUrl}/LMA1.mp4`} type="video/mp4" />
-              </video>
+              <video
+                className="skills-video"
+                style={{aspectRatio: "16 / 9"}}
+                loop
+                muted
+                playsInline
+                preload={reduceMotion ? "none" : "auto"}
+                controls={reduceMotion}
+                poster={`${publicUrl}/soft-posters/LMA1.webp`}
+                data-src={`${publicUrl}/LMA1.mp4`}
+              />
 
               <p className="skills-video-caption">
                 Oxidation-driven flattening of the liquid-metal actuator.
@@ -237,9 +363,17 @@ export default function SoftRoboticsResearchSection({isDark}) {
             </div>
 
             <div className="skills-video-block">
-              <video className="skills-video" autoPlay loop muted playsInline>
-                <source src={`${publicUrl}/LMA4.mp4`} type="video/mp4" />
-              </video>
+              <video
+                className="skills-video"
+                style={{aspectRatio: "16 / 9"}}
+                loop
+                muted
+                playsInline
+                preload={reduceMotion ? "none" : "auto"}
+                controls={reduceMotion}
+                poster={`${publicUrl}/soft-posters/LMA4.webp`}
+                data-src={`${publicUrl}/LMA4.mp4`}
+              />
 
               <p className="skills-video-caption">
                 Reversible shape modulation during cyclic actuation.
@@ -247,9 +381,17 @@ export default function SoftRoboticsResearchSection({isDark}) {
             </div>
 
             <div className="skills-video-block">
-              <video className="skills-video" autoPlay loop muted playsInline>
-                <source src={`${publicUrl}/LMA3.mp4`} type="video/mp4" />
-              </video>
+              <video
+                className="skills-video"
+                style={{aspectRatio: "16 / 9"}}
+                loop
+                muted
+                playsInline
+                preload={reduceMotion ? "none" : "auto"}
+                controls={reduceMotion}
+                poster={`${publicUrl}/soft-posters/LMA3.webp`}
+                data-src={`${publicUrl}/LMA3.mp4`}
+              />
 
               <p className="skills-video-caption">
                 Reduction-driven recovery of the raised liquid-metal state.

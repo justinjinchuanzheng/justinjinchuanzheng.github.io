@@ -5,6 +5,11 @@ import StyleContext from "../../contexts/StyleContext";
 
 export default function EducationCard({school}) {
   const imgRef = createRef();
+  const isCmu =
+    school.logo === require("../../assets/images/cmuLogo.png") ||
+    school.logo === process.env.PUBLIC_URL + "/home-media-hd/cmuLogo.svg" ||
+    school.logo === process.env.PUBLIC_URL + "/home-media/cmuLogo.svg" ||
+    school.logo === process.env.PUBLIC_URL + "/home-media/cmu.svg";
   const {isDark} = useContext(StyleContext);
 
   const GetDescBullets = ({descBullets}) => {
@@ -50,7 +55,10 @@ export default function EducationCard({school}) {
                 crossOrigin="anonymous"
                 ref={imgRef}
                 className="education-roundedimg"
-                src={school.logo}
+                src={isCmu ? (process.env.PUBLIC_URL || "") + "/about-media/cmuLogo.svg" : school.logo}
+                loading="lazy"
+                decoding="async"
+                style={isCmu ? {backgroundColor: "#fff"} : undefined}
                 alt={school.schoolName}
               />
             </div>
