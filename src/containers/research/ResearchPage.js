@@ -8,6 +8,14 @@ import {useLocalStorage} from "../../hooks/useLocalStorage";
 import "../Main.scss";
 import "./ResearchPage.scss";
 
+// Set the fallback once the image is in its picture element. Otherwise
+// WebKit can fetch the original file before it sees the responsive sources.
+function setFallback(img) {
+  if (img && !img.hasAttribute("src")) {
+    img.setAttribute("src", img.dataset.fallback);
+  }
+}
+
 export default function ResearchPage() {
   const [isDark, setIsDark] = useLocalStorage("isDark", true);
   const publicUrl = process.env.PUBLIC_URL || "";
@@ -152,15 +160,28 @@ export default function ResearchPage() {
                 aria-label="View Agricultural Robotics and Computer Vision research details"
               >
                 <div className="research-project-media">
-                  <img
-                    className="research-project-image"
-                    src={`${publicUrl}/agrotunnel/Lettuce.png`}
-                    alt="Vertical lettuce wall and hanging grow lights inside the Agrivoltaic Agrotunnel"
-                    width={1280}
-                    height={1707}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1100px) 380px, 445px"
+                      srcSet={[480, 768, 1104, 1280]
+                        .map(
+                          width =>
+                            `${publicUrl}/agrotunnel/optimized/Lettuce-${width}.webp ${width}w`
+                        )
+                        .join(", ")}
+                    />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      className="research-project-image"
+                      ref={setFallback}
+                      data-fallback={`${publicUrl}/agrotunnel/Lettuce.png`}
+                      alt="Vertical lettuce wall and hanging grow lights inside the Agrivoltaic Agrotunnel"
+                      width={1280}
+                      height={1707}
+                    />
+                  </picture>
                 </div>
               </Link>
 
