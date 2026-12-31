@@ -9,6 +9,32 @@ const homePoster =
     ? "/about-media/Metal-small.webp"
     : "/about-media/Metal.webp");
 
+// Match the image and breakpoint in Greeting.js. Keep the large image
+// on demand when opening the photo on a phone.
+const compactLayout = () => window.matchMedia("(max-width: 900px)").matches;
+
+function prepareAwardPhoto() {
+  if (document.hidden || (navigator.connection && navigator.connection.saveData)) {
+    return;
+  }
+
+  const image = new Image();
+  image.decoding = "async";
+  if (compactLayout()) {
+    image.src = base + "/about-media/Award-small.webp";
+  } else {
+    // Supply both formats together so the browser fetches just one.
+    const picture = document.createElement("picture");
+    const avif = document.createElement("source");
+    avif.type = "image/avif";
+    avif.srcset = base + "/about-media/Award.avif";
+    picture.appendChild(avif);
+    picture.appendChild(image);
+    image.src = base + "/about-media/Award.webp";
+  }
+  if (image.decode) image.decode().catch(() => {});
+}
+
 // Have the first frame ready when the existing intro finishes.
 if (
   typeof document !== "undefined" &&
@@ -19,6 +45,7 @@ if (
   preload.as = "image";
   preload.href = homePoster;
   document.head.appendChild(preload);
+  prepareAwardPhoto();
 }
 
 export default function AboutVideo({file, label, hero = false}) {
@@ -37,6 +64,21 @@ export default function AboutVideo({file, label, hero = false}) {
     let manual = false;
     let warm, watch;
 
+    // Choose one rendition per mount so rotation never restarts playback.
+    const original = base + "/" + file;
+    const topVideo = hero && file === "Metal.mp4";
+    const source = topVideo
+      ? base + (compactLayout() ? "/Metal-1080p.mp4" : "/Metal-1440p.mp4")
+      : original;
+    function useOriginal() {
+      if (disposed || video.getAttribute("src") !== source) return;
+      // Retry the existing 4K clip once if the new file cannot load or decode.
+      if (!video.error || ![2, 3, 4].includes(video.error.code)) return;
+      video.src = original;
+      sync();
+    }
+    if (topVideo) video.addEventListener("error", useOriginal);
+
     video.muted = true;
     function sync() {
       if (disposed) return;
@@ -46,7 +88,7 @@ export default function AboutVideo({file, label, hero = false}) {
           video.controls = true;
           if (!video.hasAttribute("src")) {
             video.preload = "none";
-            video.src = base + "/" + file;
+            video.src = source;
           }
         }
         return;
@@ -54,11 +96,18 @@ export default function AboutVideo({file, label, hero = false}) {
       if (document.hidden) return;
       if ((near || visible) && !video.hasAttribute("src")) {
         video.preload = "auto";
-        video.src = base + "/" + file;
+        video.src = source;
       }
       if (visible && video.paused) {
+        const attemptedSrc = video.getAttribute("src");
         const pending = video.play();
         if (pending) pending.catch(error => {
+          // A failed rendition can reject play() before or after its error event.
+          if (topVideo && attemptedSrc !== video.getAttribute("src")) return;
+          if (
+            topVideo && attemptedSrc === source &&
+            (video.error || error.name === "NotSupportedError")
+          ) return;
           if (!disposed && visible && hero && error.name !== "AbortError") {
             manual = true;
             video.controls = true;
@@ -91,6 +140,7 @@ export default function AboutVideo({file, label, hero = false}) {
     sync();
     return () => {
       disposed = true;
+      if (topVideo) video.removeEventListener("error", useOriginal);
       if (warm) warm.disconnect();
       if (watch) watch.disconnect();
       document.removeEventListener("visibilitychange", sync);
