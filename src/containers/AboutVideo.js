@@ -1,4 +1,5 @@
 import React, {useEffect, useRef} from "react";
+import PosterVideo from "./PosterVideo";
 
 const base = process.env.PUBLIC_URL || "";
 const homePoster =
@@ -100,7 +101,7 @@ export default function AboutVideo({file, label, hero = false}) {
   }, [file, hero]);
 
   return (
-    <video
+    <PosterVideo
       ref={ref}
       className={hero ? "video-background__video" : "research-highlight-video"}
       aria-label={label}

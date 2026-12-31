@@ -1,4 +1,5 @@
 import React, {useEffect, useRef} from "react";
+import PosterVideo from "../PosterVideo";
 import {Link} from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -67,7 +68,7 @@ function ProjectVideo({clip, label}) {
   }, [clip]);
 
   return (
-    <video
+    <PosterVideo
       ref={ref}
       className="research-project-video"
       poster={previews + "/" + clip + ".webp"}

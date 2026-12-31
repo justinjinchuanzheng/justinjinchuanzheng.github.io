@@ -306,8 +306,8 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   display: block;
-  object-fit: cover;
-  background-color: #000;
+  object-fit: contain;
+  background-color: var(--ink, #0b1929);
 }
 
 .video-caption {

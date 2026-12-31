@@ -1,4 +1,5 @@
-import React, {useEffect, useRef} from "react";
+import React, {useEffect, useRef, useState} from "react";
+import PosterVideo from "../PosterVideo";
 import {Fade} from "react-reveal";
 import "../skills/Skills.scss";
 
@@ -8,6 +9,7 @@ const publicUrl = process.env.PUBLIC_URL || "";
 // visitor approaches them, so they don't compete for the initial download.
 function WearableVideo({src, poster, label, firstRow, fallback, ratio = "16 / 9"}) {
   const ref = useRef(null);
+  const [showPoster, setShowPoster] = useState(Boolean(firstRow));
 
   useEffect(() => {
     const video = ref.current;
@@ -56,7 +58,7 @@ function WearableVideo({src, poster, label, firstRow, fallback, ratio = "16 / 9"
       if (!visible || document.hidden) video.pause();
       if (document.hidden || !(nearby || visible)) return;
 
-      if (!video.poster) video.poster = poster;
+      setShowPoster(true);
       const auto = !motion.matches && !manual;
       video.controls = !auto;
       video.preload = auto ? "auto" : "metadata";
@@ -133,11 +135,11 @@ function WearableVideo({src, poster, label, firstRow, fallback, ratio = "16 / 9"
   }, [src, poster, fallback]);
 
   return (
-    <video
+    <PosterVideo
       ref={ref}
       className="skills-video"
       style={{aspectRatio: ratio}}
-      poster={firstRow ? poster : undefined}
+      poster={showPoster ? poster : undefined}
       preload="none"
       loop
       muted

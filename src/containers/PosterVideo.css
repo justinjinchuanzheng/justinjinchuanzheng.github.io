@@ -1,0 +1,29 @@
+/* Keep the original dimensions, corner radius and hover effects on the frame. */
+.poster-video {
+  position: relative;
+  overflow: hidden;
+}
+
+:where(.poster-video) {
+  object-fit: contain;
+}
+
+.poster-video > video,
+.poster-video > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: inherit;
+  object-position: inherit;
+}
+
+.poster-video > img {
+  pointer-events: none;
+}
+
+/* Let the native player show its own poster and controls in manual mode. */
+.poster-video > video[controls] + img {
+  display: none;
+}

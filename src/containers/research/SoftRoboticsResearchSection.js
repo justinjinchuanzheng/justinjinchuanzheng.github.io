@@ -1,4 +1,5 @@
 import React, {useEffect} from "react";
+import PosterVideo from "../PosterVideo";
 import {Fade} from "react-reveal";
 import "../skills/Skills.scss";
 
@@ -158,7 +159,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
       <Fade duration={300}>
         <div className="skills-video-row">
           <div className="skills-video-block">
-            <video
+            <PosterVideo
               className="skills-video"
               style={{aspectRatio: "16 / 9"}}
               autoPlay={!reduceMotion}
@@ -177,7 +178,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
           </div>
 
           <div className="skills-video-block">
-            <video
+            <PosterVideo
               className="skills-video"
               style={{aspectRatio: "16 / 9"}}
               autoPlay={!reduceMotion}
@@ -236,7 +237,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
 
           <div className="skills-single-video">
             <div className="skills-video-block">
-              <video
+              <PosterVideo
                 className="skills-video-wide"
                 style={{aspectRatio: "16 / 9"}}
                 loop
@@ -289,7 +290,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
 
           <div className="skills-single-video">
             <div className="skills-video-block">
-              <video
+              <PosterVideo
                 className="skills-video-wide"
                 style={{aspectRatio: "16 / 9"}}
                 loop
@@ -345,7 +346,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
 
           <div className="synaptic-video-grid">
             <div className="skills-video-block">
-              <video
+              <PosterVideo
                 className="skills-video"
                 style={{aspectRatio: "16 / 9"}}
                 loop
@@ -363,7 +364,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
             </div>
 
             <div className="skills-video-block">
-              <video
+              <PosterVideo
                 className="skills-video"
                 style={{aspectRatio: "16 / 9"}}
                 loop
@@ -381,7 +382,7 @@ export default function SoftRoboticsResearchSection({isDark}) {
             </div>
 
             <div className="skills-video-block">
-              <video
+              <PosterVideo
                 className="skills-video"
                 style={{aspectRatio: "16 / 9"}}
                 loop
