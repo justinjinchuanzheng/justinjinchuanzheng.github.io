@@ -1,10 +1,153 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useRef} from "react";
 import {Fade} from "react-reveal";
 import "../skills/Skills.scss";
 
-export default function WearableElectronicsResearchSection({isDark}) {
-  const publicUrl = process.env.PUBLIC_URL || "";
+const publicUrl = process.env.PUBLIC_URL || "";
 
+// Keep the first pair of posters ready. The lower clips wait until the
+// visitor approaches them, so they don't compete for the initial download.
+function WearableVideo({src, poster, label, firstRow, fallback, ratio = "16 / 9"}) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observe = "IntersectionObserver" in window;
+    let nearby = !observe;
+    let visible = !observe;
+    let manual = false;
+    let disposed = false;
+    let source = src;
+    let warm, watch;
+    let watchdog;
+    let retried = false;
+
+    // An unsupported video decoder can still play the audio track and
+    // resolve play(). Verify that a visible player really advances.
+    function checkProgress() {
+      if (disposed || document.hidden || !visible || motion.matches || manual) return;
+      const start = video.currentTime;
+      const testingDesktop = fallback && source !== fallback;
+      watchdog = setTimeout(() => {
+        if (disposed || document.hidden || !visible || motion.matches || manual) return;
+        const missingPicture = video.readyState >= 2 && video.videoWidth === 0;
+        const stalled = video.readyState >= 3 && !video.seeking &&
+          !video.paused && video.currentTime === start;
+        if (missingPicture || stalled) {
+          if (testingDesktop || retried) {
+            handleError();
+            return;
+          }
+          retried = true;
+          video.pause();
+          sync();
+          return;
+        }
+        if (video.currentTime !== start) retried = false;
+        checkProgress();
+      }, testingDesktop && !video.videoWidth ? 1600 : 4200);
+    }
+
+    video.muted = true;
+
+    function sync() {
+      if (disposed) return;
+      clearTimeout(watchdog);
+      if (!visible || document.hidden) video.pause();
+      if (document.hidden || !(nearby || visible)) return;
+
+      if (!video.poster) video.poster = poster;
+      const auto = !motion.matches && !manual;
+      video.controls = !auto;
+      video.preload = auto ? "auto" : "metadata";
+      if (video.getAttribute("src") !== source) video.src = source;
+      if (auto && visible && video.paused) {
+        const attempted = source;
+        const playback = video.play();
+        if (playback) {
+          playback.catch(error => {
+            if (disposed || !visible || document.hidden || source !== attempted) return;
+            if (error.name !== "AbortError" && error.name !== "NotSupportedError") {
+              manual = true;
+              video.controls = true;
+            }
+          });
+        }
+      }
+      checkProgress();
+    }
+
+    function handleError() {
+      // Some desktop decoders cannot play a frame wider than 4096 pixels.
+      if (fallback && source !== fallback) {
+        video.pause();
+        source = fallback;
+        sync();
+      } else {
+        manual = true;
+        video.controls = true;
+      }
+    }
+
+    function checkPicture() {
+      if (fallback && source !== fallback && !video.videoWidth) handleError();
+    }
+
+    function motionChanged() {
+      if (motion.matches) video.pause();
+      sync();
+    }
+
+    video.addEventListener("error", handleError);
+    video.addEventListener("loadeddata", checkPicture);
+    document.addEventListener("visibilitychange", sync);
+    if (motion.addEventListener) motion.addEventListener("change", motionChanged);
+    else if (motion.addListener) motion.addListener(motionChanged);
+
+    if (observe) {
+      warm = new IntersectionObserver(([entry]) => {
+        nearby = entry.isIntersecting;
+        sync();
+      }, {rootMargin: "220px 0px"});
+      watch = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      });
+      warm.observe(video);
+      watch.observe(video);
+    }
+    sync();
+
+    return () => {
+      disposed = true;
+      clearTimeout(watchdog);
+      if (warm) warm.disconnect();
+      if (watch) watch.disconnect();
+      video.removeEventListener("error", handleError);
+      video.removeEventListener("loadeddata", checkPicture);
+      document.removeEventListener("visibilitychange", sync);
+      if (motion.removeEventListener) motion.removeEventListener("change", motionChanged);
+      else if (motion.removeListener) motion.removeListener(motionChanged);
+      video.pause();
+    };
+  }, [src, poster, fallback]);
+
+  return (
+    <video
+      ref={ref}
+      className="skills-video"
+      style={{aspectRatio: ratio}}
+      poster={firstRow ? poster : undefined}
+      preload="none"
+      loop
+      muted
+      playsInline
+      aria-label={label}
+    />
+  );
+}
+
+export default function WearableElectronicsResearchSection({isDark}) {
   const useMobilePrintVideo =
     typeof window !== "undefined" &&
     window.matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -12,46 +155,6 @@ export default function WearableElectronicsResearchSection({isDark}) {
   const printedVideoSrc = useMobilePrintVideo
     ? `${publicUrl}/PrintedE-mobile.mp4`
     : `${publicUrl}/PrintedE.mp4`;
-
-  const reduceMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  useEffect(() => {
-    const videos = Array.from(document.querySelectorAll("#skills video"));
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          const video = entry.target;
-
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      {
-        rootMargin: "1200px 0px",
-        threshold: 0.01
-      }
-    );
-
-    videos.forEach(video => {
-      video.muted = true;
-      video.playsInline = true;
-      observer.observe(video);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [reduceMotion]);
 
   return (
     <>
@@ -81,17 +184,11 @@ export default function WearableElectronicsResearchSection({isDark}) {
 
           <div className="skills-video-row">
             <figure className="skills-video-block">
-              <video
-                className="skills-video"
-                autoPlay={!reduceMotion}
-                controls={reduceMotion}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                poster={`${publicUrl}/hydrogel_peeling.webp`}
+              <WearableVideo
+                firstRow
                 src={`${publicUrl}/hydrogel_peeling.mp4`}
-                aria-label="Hydrogel adhesion to skin"
+                poster={`${publicUrl}/hydrogel_peeling.webp`}
+                label="Hydrogel adhesion to skin"
               />
               <figcaption>
                 <p className="skills-video-caption">
@@ -100,17 +197,11 @@ export default function WearableElectronicsResearchSection({isDark}) {
               </figcaption>
             </figure>
             <figure className="skills-video-block">
-              <video
-                className="skills-video"
-                autoPlay={!reduceMotion}
-                controls={reduceMotion}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                poster={`${publicUrl}/hydrogel_stretching.webp`}
+              <WearableVideo
+                firstRow
                 src={`${publicUrl}/hydrogel_stretching.mp4`}
-                aria-label="Electrical conduction as the hydrogel stretches"
+                poster={`${publicUrl}/hydrogel_stretching.webp`}
+                label="Electrical conduction as the hydrogel stretches"
               />
               <figcaption>
                 <p className="skills-video-caption">
@@ -137,6 +228,8 @@ export default function WearableElectronicsResearchSection({isDark}) {
           <div className="synaptic-video-grid">
             <img
               className="skills-sem-img"
+              loading="lazy"
+              decoding="async"
               src={`${publicUrl}/hydrogel-demo.webp`}
               width="796"
               height="994"
@@ -149,6 +242,8 @@ export default function WearableElectronicsResearchSection({isDark}) {
             />
             <img
               className="skills-sem-img"
+              loading="lazy"
+              decoding="async"
               src={`${publicUrl}/hydrogel-film.webp`}
               width="2048"
               height="1315"
@@ -157,6 +252,8 @@ export default function WearableElectronicsResearchSection({isDark}) {
             />
             <img
               className="skills-sem-img"
+              loading="lazy"
+              decoding="async"
               src={`${publicUrl}/wearable-biosensor.webp`}
               width="592"
               height="508"
@@ -192,18 +289,11 @@ export default function WearableElectronicsResearchSection({isDark}) {
             className="skills-video-block"
             style={{flexBasis: "100%", minWidth: 0}}
           >
-            <video
-              className="skills-video"
-              autoPlay={!reduceMotion}
-              controls={reduceMotion}
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Soft LED-ring prototype demonstrated during handling and activation"
-            >
-              <source src={`${publicUrl}/Wearables2.mp4`} type="video/mp4" />
-            </video>
+            <WearableVideo
+              src={`${publicUrl}/Wearables2.mp4`}
+              poster={`${publicUrl}/about-media/Wearables2.webp`}
+              label="Soft LED-ring prototype demonstrated during handling and activation"
+            />
 
             <p className="skills-video-caption" style={{textWrap: "balance"}}>
               Repeated activation of the soft LED ring during handling.
@@ -214,18 +304,11 @@ export default function WearableElectronicsResearchSection({isDark}) {
             className="skills-video-block"
             style={{flexBasis: "100%", minWidth: 0}}
           >
-            <video
-              className="skills-video"
-              autoPlay={!reduceMotion}
-              controls={reduceMotion}
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Button-controlled soft LED-ring prototype operating on a benchtop"
-            >
-              <source src={`${publicUrl}/Wearables.mp4`} type="video/mp4" />
-            </video>
+            <WearableVideo
+              src={`${publicUrl}/Wearables.mp4`}
+              poster={`${publicUrl}/wearable-posters/Wearables.webp`}
+              label="Button-controlled soft LED-ring prototype operating on a benchtop"
+            />
 
             <p className="skills-video-caption" style={{textWrap: "balance"}}>
               Push-button control of LED illumination.
@@ -252,18 +335,13 @@ export default function WearableElectronicsResearchSection({isDark}) {
 
           <div className="skills-video-row" style={{marginTop: "3rem"}}>
             <div className="skills-video-block">
-              <video
-                className="skills-video"
-                autoPlay={!reduceMotion}
-                controls={reduceMotion}
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label="Voltera printer printing an LED-ring circuit prototype"
-              >
-                <source src={printedVideoSrc} type="video/mp4" />
-              </video>
+              <WearableVideo
+                src={printedVideoSrc}
+                fallback={`${publicUrl}/PrintedE-mobile.mp4`}
+                ratio={useMobilePrintVideo ? "16 / 9" : "4550 / 2560"}
+                poster={`${publicUrl}/wearable-posters/PrintedE.webp`}
+                label="Voltera printer printing an LED-ring circuit prototype"
+              />
 
               <p className="skills-video-caption">
                 Voltera printing an LED-ring circuit prototype.
