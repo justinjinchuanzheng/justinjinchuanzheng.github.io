@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useRef} from "react";
 import {Link} from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -7,6 +7,7 @@ import {StyleProvider} from "../../contexts/StyleContext";
 import {useLocalStorage} from "../../hooks/useLocalStorage";
 import "../Main.scss";
 import "./ResearchPage.scss";
+import "./ResearchOverview.css";
 
 // Set the fallback once the image is in its picture element. Otherwise
 // WebKit can fetch the original file before it sees the responsive sources.
@@ -16,17 +17,71 @@ function setFallback(img) {
   }
 }
 
+const publicUrl = process.env.PUBLIC_URL || "";
+const previews = publicUrl + "/research-previews";
+
+// Keep the overview's short loops separate from the full project videos.
+// Attach one source on first view so off-screen playback cannot start early.
+function ProjectVideo({clip, label}) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const video = ref.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = !("IntersectionObserver" in window);
+    function update() {
+      if (!visible || document.hidden || reduced.matches || window.navigator.connection?.saveData) {
+        video.pause();
+        return;
+      }
+      if (!video.hasAttribute("src")) {
+        // The existing desktop frame crops the sides of a 16:9 video.
+        const pixels = Math.max(video.clientWidth, video.clientHeight * 16 / 9);
+        const width = pixels * (window.devicePixelRatio || 1) > 832 ? 1280 : 832;
+        video.src = previews + "/" + clip + "-" + width + ".mp4";
+      }
+      video.muted = true;
+      const result = video.play();
+      // Browsers that block autoplay can still display the poster.
+      if (result) result.catch(() => {});
+    }
+    let observer;
+    if (!visible) {
+      observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        update();
+      });
+      observer.observe(video);
+    } else {
+      update();
+    }
+    document.addEventListener("visibilitychange", update);
+    if (reduced.addEventListener) reduced.addEventListener("change", update);
+    else reduced.addListener(update);
+    return () => {
+      if (observer) observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      if (reduced.removeEventListener) reduced.removeEventListener("change", update);
+      else reduced.removeListener(update);
+      video.pause();
+    };
+  }, [clip]);
+
+  return (
+    <video
+      ref={ref}
+      className="research-project-video"
+      poster={previews + "/" + clip + ".webp"}
+      loop
+      muted
+      playsInline
+      preload="none"
+      aria-label={label}
+    />
+  );
+}
+
 export default function ResearchPage() {
   const [isDark, setIsDark] = useLocalStorage("isDark", true);
-  const publicUrl = process.env.PUBLIC_URL || "";
-
-  const useMobilePrintVideo =
-    typeof window !== "undefined" &&
-    window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-
-  const printedVideoSrc = useMobilePrintVideo
-    ? `${publicUrl}/PrintedE-mobile.mp4`
-    : `${publicUrl}/PrintedE.mp4`;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -50,16 +105,9 @@ export default function ResearchPage() {
                 aria-label="View Soft Robotics research details"
               >
                 <div className="research-project-media">
-                  <video
-                    key="dragonfly2-video"
-                    className="research-project-video"
-                    src={`${publicUrl}/Dragonfly2.mp4`}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="Dragonfly-inspired liquid-metal actuator operating in real time"
+                  <ProjectVideo
+                    clip="actuator"
+                    label="Dragonfly-inspired liquid-metal actuator operating in real time"
                   />
                 </div>
               </Link>
@@ -87,7 +135,7 @@ export default function ResearchPage() {
                   to="/research/soft-robotics"
                   aria-label="View Soft Robotics research details"
                 >
-                  View Research Details
+                  View research details
                   <span
                     className="research-project-details-arrow"
                     aria-hidden="true"
@@ -105,16 +153,9 @@ export default function ResearchPage() {
                 aria-label="View Wearable Electronics research details"
               >
                 <div className="research-project-media">
-                  <video
-                    key={printedVideoSrc}
-                    className="research-project-video"
-                    src={printedVideoSrc}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="Voltera printer printing an LED-ring circuit prototype"
+                  <ProjectVideo
+                    clip="printing"
+                    label="Voltera printer printing an LED-ring circuit prototype"
                   />
                 </div>
               </Link>
@@ -142,7 +183,7 @@ export default function ResearchPage() {
                   to="/research/wearable-electronics"
                   aria-label="View Wearable Electronics research details"
                 >
-                  View Research Details
+                  View research details
                   <span
                     className="research-project-details-arrow"
                     aria-hidden="true"
@@ -208,7 +249,7 @@ export default function ResearchPage() {
                   to="/research/agrivoltaic-agrotunnel"
                   aria-label="View Agricultural Robotics and Computer Vision research details"
                 >
-                  View Research Details
+                  View research details
                   <span
                     className="research-project-details-arrow"
                     aria-hidden="true"
@@ -228,7 +269,15 @@ export default function ResearchPage() {
                 <div className="research-project-media">
                   <img
                     className="research-project-image"
-                    src={`${publicUrl}/SEM13.png`}
+                    loading="lazy"
+                    decoding="async"
+                    width={2963}
+                    height={1924}
+                    sizes="(max-width: 768px) 90vw, (max-width: 900px) 28vw, min(28vw, 525px)"
+                    srcSet={[480, 800, 1200]
+                      .map(w => previews + "/cathode-" + w + ".webp " + w + "w")
+                      .join(", ")}
+                    src={previews + "/cathode-800.webp"}
                     alt="SEM micrograph of a dry-processed sodium-ion composite cathode"
                   />
                 </div>
@@ -259,7 +308,7 @@ export default function ResearchPage() {
                   to="/research/next-generation-batteries"
                   aria-label="View Next-Generation Batteries research details"
                 >
-                  View Research Details
+                  View research details
                   <span
                     className="research-project-details-arrow"
                     aria-hidden="true"

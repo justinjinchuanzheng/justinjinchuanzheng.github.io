@@ -1,0 +1,56 @@
+/* Overview only. Keep the site's media columns, crops and breakpoints. */
+#research.research-main .research-project-list {
+  row-gap: 4.125rem;
+}
+#research .research-project {
+  align-items: center;
+}
+#research #liquid-state-batteries .research-project-image {
+  aspect-ratio: 2963 / 1924;
+  object-fit: cover;
+}
+#research .research-project-title {
+  margin-bottom: 1rem;
+  padding-bottom: .55rem;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  letter-spacing: -.018em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#research .research-project-title::after {
+  margin-top: .72rem;
+}
+#research .research-project-description {
+  max-width: 70ch;
+  color: #324b5e;
+  font-size: clamp(1rem, 1.28vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.dark-mode #research .research-project-description {
+  color: #d5e0e9;
+}
+#research .research-project-details-link {
+  margin-top: 1.15rem;
+  padding-bottom: .1rem;
+  font-size: 1.025rem;
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  #research.research-main .research-project-list { row-gap: 3.25rem; }
+  #research .research-project { row-gap: 1.2rem; }
+  #research .research-project-title {
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
+    margin-bottom: .65rem;
+    padding-bottom: .35rem;
+  }
+  #research .research-project-details-link { margin-top: .9rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #research .research-project-media-link .research-project-video,
+  #research .research-project-media-link .research-project-image,
+  #research .research-project-details-link .research-project-details-arrow {
+    transform: none;
+    transition: none;
+  }
+}
