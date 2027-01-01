@@ -147,7 +147,7 @@ function MobileAward({isDark}) {
   );
 }
 
-export default function Greeting() {
+export default function Greeting({animate = true}) {
   const {isDark} = useContext(StyleContext);
 
   const [compact, setCompact] = React.useState(
@@ -169,8 +169,7 @@ export default function Greeting() {
     return null;
   }
 
-  return (
-    <Fade duration={300}>
+  const content = (
       <div className="greet-main">
         <div className="video-background">
           <AboutVideo
@@ -294,6 +293,6 @@ export default function Greeting() {
           </div>
         </div>
       </div>
-    </Fade>
   );
+  return animate ? <Fade duration={300}>{content}</Fade> : content;
 }

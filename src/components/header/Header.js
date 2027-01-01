@@ -17,6 +17,8 @@ import {
   publicationsInfo
 } from "../../portfolio";
 
+export const PrepareTabContext = React.createContext(() => {});
+
 const links = [
   ["About", "about", skillsSection],
   ["Courses", "courses", achievementSection],
@@ -50,6 +52,21 @@ export default function Header() {
 
   const active = currentPage(pathname);
   const [open, setOpen] = useState(false);
+  const prepare = useContext(PrepareTabContext);
+  const hint = useRef(null);
+  function cancelHint() {
+    clearTimeout(hint.current);
+  }
+  function hintTab(slug) {
+    cancelHint();
+    // Ignore a pointer just passing over adjacent tabs.
+    hint.current = setTimeout(() => prepare(slug), 65);
+  }
+  useEffect(() => () => clearTimeout(hint.current), []);
+  useEffect(() => {
+    if (open) prepare();
+  }, [open, prepare]);
+
   const toggle = useRef(null);
   const header = useRef(null);
   const closeMenu = () => setOpen(false);
@@ -87,7 +104,8 @@ export default function Header() {
 
   function goToTop() {
     closeMenu();
-    if (pathname !== "/") history.push("/");
+    // A tab may still be downloading while the previous header is visible.
+    if (history.location.pathname !== "/") history.push("/");
     window.scrollTo({top: 0, behavior: "smooth"});
   }
 
@@ -97,7 +115,7 @@ export default function Header() {
     closeMenu();
     if (slug !== "about") return;
     // Main scrolls when the route changes. Repeated About clicks need a scroll too.
-    if (pathname === "/about") {
+    if (pathname === "/about" && history.location.pathname === "/about") {
       event.preventDefault();
       const section = document.getElementById("about");
       if (section) section.scrollIntoView({behavior: "smooth", block: "start"});
@@ -150,6 +168,16 @@ export default function Header() {
                 className="jz-page-link"
                 aria-current={active === slug ? "page" : undefined}
                 to={`/${slug}`}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse") hintTab(slug);
+                }}
+                onPointerLeave={cancelHint}
+                onFocus={() => hintTab(slug)}
+                onBlur={cancelHint}
+                onPointerDown={event => {
+                  if (event.button === 0 && !event.ctrlKey && !event.metaKey &&
+                      !event.shiftKey && !event.altKey) prepare(slug);
+                }}
                 onClick={event => navigate(event, slug)}
               >
                 <span>{label}</span>
