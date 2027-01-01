@@ -19,9 +19,7 @@ import {StyleProvider} from "../contexts/StyleContext";
 import {useLocalStorage} from "../hooks/useLocalStorage";
 import "./Main.scss";
 
-const Main = ({initialView = true}) => {
-  // Keep the same player mounted when switching between / and #about.
-  const [animateGreeting] = React.useState(initialView);
+const Main = () => {
   const location = useLocation();
   const [isDark, setIsDark] = useLocalStorage("isDark", true);
 
@@ -61,7 +59,7 @@ const Main = ({initialView = true}) => {
     <div className={isDark ? "dark-mode" : null}>
       <StyleProvider value={{isDark: isDark, changeTheme: changeTheme}}>
         <Header />
-        <Greeting animate={animateGreeting} />
+        <Greeting />
         <Education />
         <ResearchAppointments />
         <Skills />

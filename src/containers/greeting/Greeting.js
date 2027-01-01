@@ -1,5 +1,4 @@
 import React, {useContext} from "react";
-import {Fade} from "react-reveal";
 import "./Greeting.scss";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
 import {greeting} from "../../portfolio";
@@ -147,7 +146,7 @@ function MobileAward({isDark}) {
   );
 }
 
-export default function Greeting({animate = true}) {
+export default function Greeting() {
   const {isDark} = useContext(StyleContext);
 
   const [compact, setCompact] = React.useState(
@@ -169,7 +168,7 @@ export default function Greeting({animate = true}) {
     return null;
   }
 
-  const content = (
+  return (
       <div className="greet-main">
         <div className="video-background">
           <AboutVideo
@@ -294,5 +293,4 @@ export default function Greeting({animate = true}) {
         </div>
       </div>
   );
-  return animate ? <Fade duration={300}>{content}</Fade> : content;
 }

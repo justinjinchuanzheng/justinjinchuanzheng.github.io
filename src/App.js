@@ -161,7 +161,6 @@ function PageView() {
   const route = useLocation();
   const history = useHistory();
   const page = findPage(route.pathname);
-  const firstRoute = React.useRef(route);
   const [view, setView] = useState(null);
   const [failed, setFailed] = useState(null);
   const [slow, setSlow] = useState(null);
@@ -219,12 +218,7 @@ function PageView() {
           exact
           path={view.page.path}
           location={view.route}
-          render={() => (
-            <view.Page
-              initialView={view.route === firstRoute.current}
-              {...view.page.props}
-            />
-          )}
+          render={() => <view.Page {...view.page.props} />}
         />
       ) : (
         !error && (
