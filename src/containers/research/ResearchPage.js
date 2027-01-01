@@ -1,6 +1,6 @@
-import React, {useEffect, useRef} from "react";
+import React, {useEffect, useLayoutEffect, useRef} from "react";
 import PosterVideo from "../PosterVideo";
-import {Link} from "react-router-dom";
+import {Link, useHistory} from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import ScrollToTopButton from "../topbutton/Top";
@@ -81,12 +81,27 @@ function ProjectVideo({clip, label}) {
   );
 }
 
+// Capture the overview entry before the project link changes the URL hash.
+function rememberPosition(event) {
+  if (
+    event.button !== 0 || event.metaKey || event.ctrlKey ||
+    event.shiftKey || event.altKey || !event.target.closest("a")
+  ) return;
+  const {history} = window;
+  history.replaceState({...history.state, researchScrollY: window.scrollY}, "");
+}
+
 export default function ResearchPage() {
   const [isDark, setIsDark] = useLocalStorage("isDark", true);
+  const history = useHistory();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  useLayoutEffect(() => {
+    // App.js handles new tab clicks. Only restore this entry on Back/Forward.
+    const top = window.history.state?.researchScrollY;
+    if (history.action === "POP" && Number.isFinite(top)) {
+      window.scrollTo({top, left: 0, behavior: "instant"});
+    }
+  }, [history]);
 
   const changeTheme = () => {
     setIsDark(!isDark);
@@ -98,7 +113,7 @@ export default function ResearchPage() {
         <Header />
 
         <main className="main research-main" id="research-overview">
-          <div className="research-project-list">
+          <div className="research-project-list" onClickCapture={rememberPosition}>
             <article className="research-project" id="liquid-metal-actuators">
               <Link
                 className="research-project-media-link"

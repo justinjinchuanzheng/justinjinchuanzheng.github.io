@@ -86,12 +86,20 @@ function Micrograph({item, full = false, onLoad}) {
 
 function Viewer({items, start, close}) {
   const popup = useRef(null);
+  const closeButton = useRef(null);
   const touch = useRef(null);
   const [index, setIndex] = useState(start);
   const [loaded, setLoaded] = useState(null);
   const item = items[index];
   const ready = loaded && loaded.id === item.id;
-  const move = step => setIndex(i => (i + step + items.length) % items.length);
+  function move(step) {
+    if (items.length < 2) return;
+    // The full-resolution link disappears while the next image loads.
+    if (document.activeElement === popup.current.querySelector("a")) {
+      closeButton.current.focus({preventScroll: true});
+    }
+    setIndex(i => (i + step + items.length) % items.length);
+  }
 
   useEffect(() => {
     const node = popup.current;
@@ -100,7 +108,7 @@ function Viewer({items, start, close}) {
     document.documentElement.style.overflow = "hidden";
     if (node.showModal) node.showModal();
     else node.setAttribute("open", "");
-    node.querySelector("button").focus({preventScroll: true});
+    closeButton.current.focus({preventScroll: true});
     return () => {
       document.documentElement.style.overflow = previous;
       if (node.open && node.close) node.close();
@@ -138,7 +146,7 @@ function Viewer({items, start, close}) {
             Full resolution <Icon name="open" />
           </a>
         )}
-        <button type="button" aria-label="Close viewer" onClick={close}><Icon name="close" /></button>
+        <button ref={closeButton} type="button" aria-label="Close viewer" onClick={close}><Icon name="close" /></button>
       </div>
       <div className="sem-stage"
         onTouchStart={e => {
