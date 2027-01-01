@@ -37,7 +37,17 @@ function currentPage(pathname) {
 export default function Header() {
   const {isDark} = useContext(StyleContext);
   const history = useHistory();
-  const {pathname} = useLocation();
+  const route = useLocation();
+  const {pathname} = route;
+
+  // A repeated link click also creates a new location. Leave Back/Forward alone.
+  React.useLayoutEffect(() => {
+    if (history.action === "POP") return;
+    if (route.pathname === "/courses" || route.pathname === "/publications") {
+      window.scrollTo({top: 0, left: 0, behavior: "instant"});
+    }
+  }, [history, route]);
+
   const active = currentPage(pathname);
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
