@@ -178,7 +178,7 @@ export default function PublicationsPage() {
         <style>{citationLinkStyles}</style>
         <Header />
 
-        <main className="main publications-main" id="publications">
+        <main className="main publications-main" id="publications-overview">
           {publicationGroups.map((group, groupIndex) => {
             const Heading = groupIndex === 0 ? "h1" : "h2";
 

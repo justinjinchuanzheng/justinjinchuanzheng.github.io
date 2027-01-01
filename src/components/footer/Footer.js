@@ -8,7 +8,7 @@ const SIDE_PERCENT = 12;
 const ART_STRENGTH = 0.7;
 
 const css = `
-#root > div {
+#root > .route-shell > div:first-child {
   --ink: #f7fafc;
   --edge: #e3eff6;
   --shade: #edf5f9;
@@ -32,7 +32,7 @@ const css = `
   min-height: 100vh;
   background: var(--ink);
 }
-#root > div.dark-mode {
+#root > .route-shell > div:first-child.dark-mode {
   --ink: #0b1929;
   --edge: #142f49;
   --shade: #112940;
@@ -46,7 +46,7 @@ const css = `
   --gold: #ffcc42;
   --art: ${ART_STRENGTH};
 }
-#root > div::before {
+#root > .route-shell > div:first-child::before {
   content: "";
   pointer-events: none;
   position: fixed;
@@ -165,7 +165,7 @@ const css = `
 }
 @media(max-width:900px) {
   /* Keep the two side columns on tablets. */
-  #root > div {
+  #root > .route-shell > div:first-child {
     --margin: clamp(30px,10vw,90px);
     --reading: calc(100% - 2 * var(--margin));
   }
@@ -195,7 +195,7 @@ const css = `
 }
 @media(max-width:767px) {
   /* The drawings share one row under the header and scroll with the page. */
-  #root > div {
+  #root > .route-shell > div:first-child {
     --head:76px;
     --margin:5%;
     --reading:90%;
@@ -260,9 +260,9 @@ const css = `
   border-radius: 4px;
 }
 @media print {
-  .jz-theme-footer,.jz-sheets,#root > div::before,#root .header::after {display:none}
+  .jz-theme-footer,.jz-sheets,#root > .route-shell > div:first-child::before,#root .header::after {display:none}
   #root .headroom-wrapper {margin-bottom:0}
-  #root > div {--margin:0px}
+  #root > .route-shell > div:first-child {--margin:0px}
 }
 `;
 

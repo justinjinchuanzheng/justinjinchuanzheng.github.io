@@ -97,7 +97,7 @@ export default function ResearchPage() {
       <div className={isDark ? "dark-mode research-page" : "research-page"}>
         <Header />
 
-        <main className="main research-main" id="research">
+        <main className="main research-main" id="research-overview">
           <div className="research-project-list">
             <article className="research-project" id="liquid-metal-actuators">
               <Link
