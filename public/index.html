@@ -6,6 +6,7 @@
 
     <!-- Resolve the same build-time asset URL as the React import. -->
     <link
+      id="intro-seal-preload"
       rel="preload"
       as="image"
       type="image/png"
@@ -72,6 +73,12 @@
         background-size: cover, var(--cross) var(--cross), var(--step) var(--step),
           var(--step) var(--step), cover;
         background-position: center, 0 0, 0 0, 0 0, center;
+      }
+
+      /* Keep both versions of the seal hidden while the PNG is incomplete. */
+      html:not([data-seal-ready]) #root:empty::before,
+      html:not([data-seal-ready]) #root > .jjz-wear .wear-seal {
+        visibility: hidden;
       }
 
       /* Match the seal's position in both splash animations. */
@@ -162,6 +169,29 @@
         }
       }
     </style>
+
+    <script>
+      (function () {
+        // Reuse the preloaded image without holding up the intro clock.
+        var seal = new Image();
+
+        function showSeal() {
+          if (seal.complete && seal.naturalWidth > 0) {
+            document.documentElement.setAttribute("data-seal-ready", "");
+          }
+        }
+
+        seal.onload = function () {
+          if (typeof seal.decode === "function") {
+            seal.decode().then(showSeal, showSeal);
+          } else {
+            showSeal();
+          }
+        };
+
+        seal.src = document.getElementById("intro-seal-preload").href;
+      })();
+    </script>
 
     <script>
       (function () {
