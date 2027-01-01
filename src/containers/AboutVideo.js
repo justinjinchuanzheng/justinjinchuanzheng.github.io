@@ -40,10 +40,10 @@ const sourceForScreen = () =>
   base + (compactLayout() ? "/Metal-1080p.mp4" : "/Metal-1440p.mp4");
 const motionQuery = "(prefers-reduced-motion: reduce)";
 
-// Limit special handling to compact layouts with a constrained
-// start. Use the actual first-page transfer when available. No speed probe.
-function slowPhone() {
-  if (!compactLayout()) return false;
+// Estimate throughput from resources already requested for the intro.
+// The main script can finish before the seal. In that case the measured
+// rate is only a share of the available bandwidth.
+function shouldStream() {
   const perf = window.performance;
   let bytes = 0;
   let from = Infinity;
@@ -65,11 +65,12 @@ function slowPhone() {
   const rate = bytes >= 150000
     ? (8 * bytes) / (1000 * (to - from))
     : navigator.connection && navigator.connection.downlink;
-  return rate >= 1.2 && rate <= 1.9;
+  // A low reading should still qualify if the logo is downloading.
+  // Keep faster connections and unknown speeds on the native player.
+  return rate > 0 && rate <= (compactLayout() ? 4.2 : 2.1);
 }
 
-// One native player throughout. Only use the indexed 1080p stream on a
-// constrained phone when the browser can append its original AVC frames.
+// Keep the original resolution and reuse the same player during the intro.
 const streams = new WeakMap();
 function sourceOf(video) {
   const stream = streams.get(video);
@@ -87,8 +88,8 @@ function stopStream(video) {
 
 // Keep the MP4 table and streaming code out of the normal startup path.
 // A missing or slow chunk never holds the page past the intro.
-function warm(video, src) {
-  if (!slowPhone() || !(window.MediaSource || window.ManagedMediaSource)) {
+function warm(video, src, stream) {
+  if (!stream) {
     video.src = src;
     return;
   }
@@ -105,12 +106,12 @@ function warm(video, src) {
   });
 }
 
-function newPlayer() {
+function newPlayer(deferPoster = false) {
   const video = document.createElement("video");
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
-  video.poster = homePoster;
+  if (!deferPoster) video.poster = homePoster;
   video.preload = "none";
   return video;
 }
@@ -139,21 +140,28 @@ function cancelWarmup() {
 }
 
 if (typeof document !== "undefined" && onAbout()) {
-  const preload = document.createElement("link");
-  preload.rel = "preload";
-  preload.as = "image";
-  preload.href = homePoster;
-  document.head.appendChild(preload);
-  prepareAwardPhoto();
-
-  if (
+  const canWarm =
     !document.hidden &&
     !window.matchMedia(motionQuery).matches &&
-    !(navigator.connection && navigator.connection.saveData)
-  ) {
-    waitingPlayer = newPlayer();
+    !(navigator.connection && navigator.connection.saveData);
+  const stream = canWarm && shouldStream() &&
+    !!(window.MediaSource || window.ManagedMediaSource);
+  // The full desktop poster is bigger than the first second of video.
+  // Use the actual first frame if decoded during the intro.
+  const deferPoster = stream && !compactLayout();
+  if (!deferPoster) {
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.href = homePoster;
+    document.head.appendChild(preload);
+  }
+  prepareAwardPhoto();
+
+  if (canWarm) {
+    waitingPlayer = newPlayer(deferPoster);
     waitingPlayer.preload = "auto";
-    warm(waitingPlayer, sourceForScreen());
+    warm(waitingPlayer, sourceForScreen(), stream);
     window.addEventListener("hashchange", cancelWarmup);
     document.addEventListener("visibilitychange", cancelWarmup);
     expiration = setTimeout(cancelWarmup, 15000);
@@ -176,9 +184,12 @@ function OpeningVideo({label}) {
     const cover = new Image();
     cover.alt = "";
     cover.draggable = false;
-    cover.src = homePoster;
     box.appendChild(video);
-    box.appendChild(cover);
+    if (video.poster || video.readyState < 2 || !video.videoWidth) {
+      cover.src = homePoster;
+      if (!video.poster) video.poster = homePoster;
+      box.appendChild(cover);
+    }
 
     const rect = box.getBoundingClientRect();
     let visible = rect.top < window.innerHeight && rect.bottom > 0;
@@ -187,7 +198,7 @@ function OpeningVideo({label}) {
     let retried = false;
     let started = false;
     let attempt = 0;
-    let frame, watch, timeout;
+    let frame, watch, timeout, loopCheck;
     const active = () => !disposed && visible && !document.hidden;
 
     // Only reveal a real frame. Defer looping until playback advances so
@@ -226,12 +237,29 @@ function OpeningVideo({label}) {
       attempt++;
       started = false;
       video.loop = false;
+      if (!cover.src) cover.src = homePoster;
       if (!cover.parentNode) box.appendChild(cover);
       video.src = src;
       sync();
     }
     const stream = streams.get(video);
-    if (stream) stream.retry = () => reset(source);
+    if (stream) {
+      stream.retry = () => reset(source);
+      stream.onReady = sync;
+    }
+    // A few MSE players can wait on the last timestamp instead of
+    // looping. Let normal loops finish before recovering a stuck one.
+    function checkLoop() {
+      if (!stream || stream.timer || !video.loop || video.duration - video.currentTime > 0.1) return;
+      clearTimeout(loopCheck);
+      loopCheck = setTimeout(() => {
+        if (active() && !manual && !reduce.matches && !video.paused &&
+            streams.get(video) === stream && video.loop &&
+            video.duration - video.currentTime <= 0.1) {
+          video.currentTime = 0;
+        }
+      }, 350);
+    }
     function failed() {
       if (disposed || !video.error) return;
       if (streams.has(video)) {
@@ -250,6 +278,12 @@ function OpeningVideo({label}) {
         if (!active() || started || manual || reduce.matches) return;
         progress();
         if (started) return;
+        // The stream has its own timeout, refreshed on every arrival.
+        const pendingStream = streams.get(video);
+        if (pendingStream && pendingStream.timer) {
+          checkStart();
+          return;
+        }
         if (retried) {
           video.pause();
           allowTap();
@@ -275,6 +309,7 @@ function OpeningVideo({label}) {
       if (!sourceOf(video)) video.src = source;
       if (video.controls) return;
       checkStart();
+      if (stream && streams.get(video) === stream && stream.needsLead) return;
       if (!video.paused) return;
       const token = ++attempt;
       const pending = video.play();
@@ -300,6 +335,7 @@ function OpeningVideo({label}) {
       if (reduce.matches) video.pause();
       sync();
     }
+    if (stream) video.addEventListener("waiting", checkLoop);
     video.addEventListener("play", watchFrame);
     video.addEventListener("timeupdate", progress);
     video.addEventListener("progress", checkStart);
@@ -326,6 +362,8 @@ function OpeningVideo({label}) {
       document.removeEventListener("visibilitychange", sync);
       if (reduce.removeEventListener) reduce.removeEventListener("change", motionChanged);
       else if (reduce.removeListener) reduce.removeListener(motionChanged);
+      clearTimeout(loopCheck);
+      video.removeEventListener("waiting", checkLoop);
       video.removeEventListener("play", watchFrame);
       video.removeEventListener("timeupdate", progress);
       video.removeEventListener("progress", checkStart);
